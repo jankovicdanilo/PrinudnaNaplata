@@ -1,3 +1,9 @@
+let debounceTimer;
+
+function debounce(fn, delay = 400){
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(fn, delay);
+}
 
 let currentPage = 1;
 
@@ -85,7 +91,7 @@ async function loadSudovi() {
     const select = document.getElementById('f_sudid');
     data.data.forEach(sud => {
         const option = document.createElement('option');
-        option.value = sud.naziv;
+        option.value = sud.sudID;
         option.textContent = sud.naziv;
         select.appendChild(option);
     })
@@ -181,13 +187,25 @@ document.getElementById('btnPrikazi').addEventListener('click', () => {
 document.getElementById('btnReset').addEventListener('click', () => {
     document.querySelectorAll('.dark-input').forEach(el => el.value = '');
     currentPage = 1;
-    document.getElementById('tableBody').innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Unesite kriterije i kliknite Prikaži</td></tr>';
-    document.getElementById('resultCount').textContent = '';
-    document.getElementById('pagination').innerHTML = '';
+    loadPartije();
 });
 
 // remove btnLogout and navUsername lines
 initNavbar(() => { currentPage = 1; loadPartije(); });
-
 loadPartije();
 loadSudovi();
+
+document.querySelectorAll('.dark-input').forEach(el => {
+    el.addEventListener('input', () => {
+        debounce(() => {
+            currentPage = 1;
+            loadPartije();
+        });
+    });
+    el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            currentPage = 1;
+            loadPartije();
+        }
+    });
+});
