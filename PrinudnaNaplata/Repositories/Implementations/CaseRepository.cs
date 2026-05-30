@@ -1,5 +1,7 @@
 ﻿using Dapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using PrinudnaNaplata.Data;
 using PrinudnaNaplata.Domain;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
@@ -11,10 +13,16 @@ namespace PrinudnaNaplata.Repositories.Implementations
     public class CaseRepository : ICaseRepository
     {
         private readonly string? connectionString;
+        private readonly AppDbContext dbContext;
 
-        public CaseRepository(IConfiguration configuration)
+        public CaseRepository(IConfiguration configuration, AppDbContext dbContext)
         {
             connectionString = configuration.GetConnectionString("DefaultConnection");
+            this.dbContext = dbContext;
+        }
+        public async Task<Partija?> GetByIdAsync(int id)
+        {
+            return await dbContext.Partije.FirstOrDefaultAsync(x => x.PartijaID == id);
         }
 
         public async Task<PagedResult<CaseListItemDto>> GetAllAsync(CaseFilterDto filter)

@@ -17,6 +17,19 @@ namespace PrinudnaNaplata.Controllers
             this.caseService = caseService;
         }
 
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
+        {
+            var result = await caseService.GetByIdAsync(id);
+
+            if (!result.Success)
+            {
+                return NotFound(new { result.Message, result.ErrorCode });
+            }
+
+            return Ok(result);
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetAllAsync([FromQuery] CaseFilterDto filter)
         {

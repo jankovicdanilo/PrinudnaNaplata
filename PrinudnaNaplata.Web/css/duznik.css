@@ -1,0 +1,87 @@
+/* ─── Info bar (partija.html — above the 4-column form) ─── */
+.dk-info-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border: 0.5px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+.dk-info-bar.show { display: flex; }
+.dk-info-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.dk-info-sep { font-size: 12px; color: #cbd5e1; }
+.dk-info-addr { font-size: 12px; color: #64748b; }
+
+/* ─── Shared debtor card ─────────────────────────────── */
+.dk-card { max-width: 440px; }
+
+.dk-row {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 0;
+    border-bottom: 0.5px solid #f1f5f9;
+}
+.dk-label {
+    width: 130px;
+    min-width: 130px;
+    font-size: 12px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+.dk-value {
+    flex: 1;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+/* ─── Read-only checkbox indicator ──────────────────── */
+.dk-check {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 2px;
+    background: #f8fafc;
+    vertical-align: middle;
+    position: relative;
+    flex-shrink: 0;
+}
+.dk-check.checked {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+.dk-check.checked::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 4px;
+    height: 7px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+}
+
+/* ─── Action buttons row ─────────────────────────────── */
+.dk-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: 4px;
+}
+
+/* ─── Duznik page card (reuses partija-card structure) ─ */
+.duznik-card {
+    background: #ffffff;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}

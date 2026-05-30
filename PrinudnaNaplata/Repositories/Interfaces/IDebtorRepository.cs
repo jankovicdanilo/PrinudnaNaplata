@@ -7,5 +7,6 @@ namespace PrinudnaNaplata.Repositories.Interfaces
     public interface IDebtorRepository
     {
         Task<PagedResult<DebtorListItemDto>> GetAllAsync(DebtorFilterDto filter);
+        Task<Duznik?> GetByIdAsync(int id); 
     }
 }
