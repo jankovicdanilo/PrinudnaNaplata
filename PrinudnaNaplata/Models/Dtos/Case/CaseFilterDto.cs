@@ -56,6 +56,7 @@
         bool? Penzioner,
         int PageNumber = 1,
         int PageSize = 10  ,
-        int KlijentID = 0
+        int KlijentID = 0,
+        int DuznikID =0
     );
 }

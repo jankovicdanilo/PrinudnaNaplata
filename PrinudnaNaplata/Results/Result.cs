@@ -24,7 +24,7 @@
         }
 
         public static Result<T> Fail(string errorCode, string message) =>
-            new Result<T> { Success = false, ErrorCode = errorCode, Message = message };
+            new Result<T> { Success = false, Message = message, ErrorCode = errorCode };
 
         public static Result<T> Fail(IEnumerable<string> errors)
         {

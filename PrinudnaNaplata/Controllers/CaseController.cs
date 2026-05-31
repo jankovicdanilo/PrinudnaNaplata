@@ -37,5 +37,18 @@ namespace PrinudnaNaplata.Controllers
 
             return Ok(result);
         }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateAsync([FromBody] CaseUpdateRequestDto request)
+        {
+            var result = await caseService.UpdateAsync(request);
+
+            if (!result.Success)
+            {
+                return BadRequest(new { result.Message, result.ErrorCode });
+            }
+
+            return Ok(result);
+        }
     }
 }

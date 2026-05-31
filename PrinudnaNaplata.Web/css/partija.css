@@ -61,12 +61,14 @@
 /* ─── 4-column grid ──────────────────────────────────── */
 .partija-columns {
     display: grid;
-    grid-template-columns: 230px 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
 }
 .col-data {
     padding: 0 14px;
     border-right: 0.5px solid #e2e8f0;
+    min-width: 0;
+    overflow: hidden;
 }
 .col-data:first-child { padding-left: 0; }
 .col-data:last-child  { border-right: none; padding-right: 0; }
@@ -109,6 +111,14 @@
     border-color: #2563eb;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
 }
+.field-row input[type="date"] {
+    flex: none;
+    width: 118px;
+}
+.col-data:first-child .field-row input[type="text"],
+.col-data:first-child .field-row input[type="number"] {
+    max-width: 160px;
+}
 
 /* Indented date rows under checkboxes (cols 2-4) */
 .field-row.indent { padding-left: 18px; }
@@ -138,7 +148,7 @@
     border-color: #2563eb;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
 }
-.amount-main  { width: 66px; flex-shrink: 0; }
+.amount-main  { flex: 1; min-width: 0; }
 .amount-small { flex: 1; min-width: 0; }
 .fl-sub {
     font-size: 10px;
@@ -187,7 +197,17 @@
     letter-spacing: 0.06em;
     color: #94a3b8;
     margin: 0 0 6px;
+    white-space: normal;
+    word-break: break-word;
 }
+
+/* ─── Dodaj novi link ────────────────────────────────── */
+.dodaj-novi-link {
+    font-size: 11px;
+    color: #2563eb;
+    text-decoration: none;
+}
+.dodaj-novi-link:hover { text-decoration: underline; }
 
 /* ─── Napomena ───────────────────────────────────────── */
 .napomena-row {

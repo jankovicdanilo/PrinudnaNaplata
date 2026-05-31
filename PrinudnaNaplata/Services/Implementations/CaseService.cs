@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using PrinudnaNaplata.Domain;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
@@ -44,6 +45,21 @@ namespace PrinudnaNaplata.Services.Implementations
             }
 
             return Result<CaseResponseDto?>.Ok(result);
+        }
+
+        public async Task<Result<CaseUpdateResponseDto>> UpdateAsync(CaseUpdateRequestDto request)
+        {
+            var caseDomain = mapper.Map<Partija>(request);
+
+            var updated = await caseRepository.UpdateAsync(caseDomain);
+            if(updated == null)
+            {
+                return Result<CaseUpdateResponseDto>.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
+            }
+
+            var result = mapper.Map<CaseUpdateResponseDto>(caseDomain);
+
+            return Result<CaseUpdateResponseDto>.Ok(result);
         }
     }
 }

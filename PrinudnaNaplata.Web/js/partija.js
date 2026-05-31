@@ -1,5 +1,6 @@
 const params = new URLSearchParams(window.location.search);
 const partijaId = params.get('id');
+let caseMeta = { duznikID: 0, klijentID: 0 };
 
 if (!partijaId) window.location.href = 'partije.html';
 
@@ -25,7 +26,8 @@ function showToast(type) {
 
 function setDate(id, val) {
     if (!val) return;
-    document.getElementById(id).value = val.substring(0, 10);
+    const el = document.getElementById(id);
+    if (el) el.value = val.substring(0, 10);
 }
 
 function populateForm(p) {
@@ -50,8 +52,8 @@ function populateForm(p) {
     });
 
     // Date inputs
-    const dateFields = ['DugOd','DugDo','PredatoDana','DonetoDana','PrimioDana','IzvrsnoDana','OdlaganjeDo',
-                        'IzvrsnoResenjeDatum','PoravnanjeDatum','PrvostepenaPresudaDatum','DrugostepenaPresudaDatum',
+    const dateFields = ['DugOd','DugDo','PredatoDana','DonetoDana','IzvrsnoDana','OdlaganjeDo',
+                        'IzvrsnoResenjeDatum','PrvostepenaPresudaDatum','DrugostepenaPresudaDatum',
                         'HipotekaDatum','PredlPokrImPredDana','PredlPokrImDonDana','PredlNepImPredDana','PredlNepImDonDana'];
     dateFields.forEach(f => setDate('f_' + f, p[f[0].toLowerCase() + f.slice(1)]));
 
@@ -78,15 +80,17 @@ async function loadDuznik(duznikID) {
         const d = await apiFetch(`${API_URL}/debtor/${duznikID}`);
         if (!d) return;
 
-        const infoBar = document.getElementById('duznikInfoBar');
-        document.getElementById('infoIme').textContent = d.ime ?? '';
-        document.getElementById('infoAdresa').textContent = [d.adresa, d.mjesto].filter(Boolean).join(', ');
-        infoBar.classList.add('show');
+        const setEl  = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
 
-        document.getElementById('dk_Nekretnina').checked = !!d.nekretnina;
-        document.getElementById('dk_Vozila').checked = !!d.vozila;
-        document.getElementById('dk_ZaposlenKod').checked = !!d.zaposlenKod;
-        document.getElementById('dk_Penzioner').checked = !!d.penzioner;
+        setEl('infoIme', d.ime ?? '');
+        setEl('infoAdresa', [d.adresa, d.mjesto].filter(Boolean).join(', '));
+        document.getElementById('duznikInfoBar')?.classList.add('show');
+
+        setChk('dk_Nekretnina', d.nekretnina);
+        setChk('dk_Vozila', d.vozila);
+        setChk('dk_ZaposlenKod', d.zaposlenKod);
+        setChk('dk_Penzioner', d.penzioner);
 
         renderDuznikCard(d, { actions: 'nova-partija' });
     } catch (e) {
@@ -102,6 +106,8 @@ function buildPayload() {
 
     return {
         partijaID: parseInt(partijaId),
+        duznikID: caseMeta.duznikID,
+        klijentID: caseMeta.klijentID,
         brojPartije: g('f_BrojPartije')?.value || null,
         resenjeBroj: g('f_ResenjeBroj')?.value || null,
         iVb: g('f_IVb')?.value || null,
@@ -203,6 +209,8 @@ async function loadPartija() {
     try {
         const p = await apiFetch(`${API_URL}/case/${partijaId}`);
         if (!p) { window.location.href = 'partije.html'; return; }
+        caseMeta.duznikID = p.duznikID;
+        caseMeta.klijentID = p.klijentID;
         populateForm(p);
         loadDuznik(p.duznikID);
     } catch(e) {
@@ -216,7 +224,7 @@ document.getElementById('btnSacuvaj').addEventListener('click', async () => {
     setLoading(true);
     try {
         const payload = buildPayload();
-        const res = await fetch(`${API_URL}/case/${partijaId}`, {
+        const res = await fetch(`${API_URL}/case`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',

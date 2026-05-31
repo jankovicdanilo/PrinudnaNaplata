@@ -7,5 +7,6 @@ namespace PrinudnaNaplata.Services.Interfaces
     {
         Task<Result<PagedResult<CaseListItemDto>>> GetAllAsync(CaseFilterDto filter);
         Task<Result<CaseResponseDto?>> GetByIdAsync(int id);
+        Task<Result<CaseUpdateResponseDto>> UpdateAsync(CaseUpdateRequestDto request);
     }
 }

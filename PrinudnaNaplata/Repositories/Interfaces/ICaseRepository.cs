@@ -8,5 +8,6 @@ namespace PrinudnaNaplata.Repositories.Interfaces
     {
         Task<PagedResult<CaseListItemDto>> GetAllAsync(CaseFilterDto filter);
         Task<Partija?> GetByIdAsync(int id);
+        Task<Partija?> UpdateAsync(Partija request);
     }
 }

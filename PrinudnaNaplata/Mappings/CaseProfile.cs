@@ -9,6 +9,8 @@ namespace PrinudnaNaplata.Mappings
         public CaseProfile()
         {
             CreateMap<Partija, CaseResponseDto>().ReverseMap();
+            CreateMap<Partija, CaseUpdateRequestDto>().ReverseMap();
+            CreateMap<Partija, CaseUpdateResponseDto>().ReverseMap();
         }
     }
 }
