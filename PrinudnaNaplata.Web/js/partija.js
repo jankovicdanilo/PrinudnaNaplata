@@ -1,6 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 const partijaId = params.get('id');
 let caseMeta = { duznikID: 0, klijentID: 0 };
+let originalCase = null;
 
 if (!partijaId) window.location.href = 'partije.html';
 
@@ -25,9 +26,8 @@ function showToast(type) {
 }
 
 function setDate(id, val) {
-    if (!val) return;
     const el = document.getElementById(id);
-    if (el) el.value = val.substring(0, 10);
+    if (el) el.value = val ? val.substring(0, 10) : '';
 }
 
 function populateForm(p) {
@@ -47,8 +47,7 @@ function populateForm(p) {
                        'ATPoPrigovoru','TaksaPoPrigovoru','DodatniAT','ProcenatUspjeha','FakturisanoProcenat'];
     numFields.forEach(f => {
         const el = document.getElementById('f_' + f);
-        const val = p[f[0].toLowerCase() + f.slice(1)];
-        if (el && val != null) el.value = val;
+        if (el) el.value = p[f[0].toLowerCase() + f.slice(1)] ?? '';
     });
 
     // Date inputs
@@ -58,8 +57,8 @@ function populateForm(p) {
     dateFields.forEach(f => setDate('f_' + f, p[f[0].toLowerCase() + f.slice(1)]));
 
     // Dropdowns
-    if (p.sudID) document.getElementById('f_SudID').value = p.sudID;
-    if (p.sud1ID) document.getElementById('f_Sud1ID').value = p.sud1ID;
+    document.getElementById('f_SudID').value = p.sudID ?? '';
+    document.getElementById('f_Sud1ID').value = p.sud1ID ?? '';
 
     // Checkboxes
     const boolFields = ['JavnaObjava','Odlaganje','Odbacen','Odbijen','Prekinut','Obustavljen','Prigovor',
@@ -211,6 +210,7 @@ async function loadPartija() {
         if (!p) { window.location.href = 'partije.html'; return; }
         caseMeta.duznikID = p.duznikID;
         caseMeta.klijentID = p.klijentID;
+        originalCase = p;
         populateForm(p);
         loadDuznik(p.duznikID);
     } catch(e) {
@@ -243,6 +243,22 @@ document.getElementById('btnSacuvaj').addEventListener('click', async () => {
     } finally {
         setLoading(false);
     }
+});
+
+function recalcUkupno() {
+    const num = (id) => { const v = document.getElementById(id)?.value; return v !== '' && v != null ? parseFloat(v) : null; };
+    const osn = num('f_IznosPoPrigovoru') ?? num('f_IznosDuga') ?? 0;
+    const adv = num('f_ATPoPrigovoru')    ?? num('f_AdvTarifa')  ?? 0;
+    const sud = num('f_TaksaPoPrigovoru') ?? num('f_SudskeTakse') ?? 0;
+    const el = document.getElementById('f_TrenutniDug');
+    if (el) el.value = (osn + adv + sud).toFixed(2);
+}
+
+['f_IznosDuga','f_IznosPoPrigovoru','f_AdvTarifa','f_ATPoPrigovoru','f_SudskeTakse','f_TaksaPoPrigovoru']
+    .forEach(id => document.getElementById(id)?.addEventListener('input', recalcUkupno));
+
+document.getElementById('btnOtkazi').addEventListener('click', () => {
+    if (originalCase) { populateForm(originalCase); recalcUkupno(); }
 });
 
 document.querySelectorAll('input[type="date"]').forEach(input => {

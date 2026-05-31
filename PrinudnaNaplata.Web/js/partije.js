@@ -1,5 +1,39 @@
 
 let currentPage = 1;
+let debounceTimer;
+function debounce(fn, delay = 400) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(fn, delay);
+}
+
+const FILTER_KEY = 'partije_filter_state';
+
+function saveFilterState() {
+    const inputs = {};
+    document.querySelectorAll('.dark-input').forEach(el => {
+        if (el.id) inputs[el.id] = el.value;
+    });
+    const advOpen = document.getElementById('advancedPanel')?.style.display === 'block';
+    sessionStorage.setItem(FILTER_KEY, JSON.stringify({ page: currentPage, inputs, advOpen }));
+}
+
+function restoreFilterState() {
+    const raw = sessionStorage.getItem(FILTER_KEY);
+    if (!raw) return false;
+    try {
+        const { page, inputs, advOpen } = JSON.parse(raw);
+        currentPage = page || 1;
+        Object.entries(inputs || {}).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+        });
+        if (advOpen) {
+            document.getElementById('advancedPanel').style.display = 'block';
+            document.getElementById('btnAdvanced').innerHTML = '<i class="bi bi-sliders"></i> Zatvori';
+        }
+        return true;
+    } catch { return false; }
+}
 
 function getFilters() {
     return {
@@ -72,6 +106,7 @@ async function loadPartije() {
         if(result) {
             renderTable(result.items);
             renderPagination(result.totalCount);
+            saveFilterState();
         }
     } catch (error) {
         console.error('Greška:', error);
@@ -182,9 +217,8 @@ document.getElementById('btnPrikazi').addEventListener('click', () => {
 document.getElementById('btnReset').addEventListener('click', () => {
     document.querySelectorAll('.dark-input').forEach(el => el.value = '');
     currentPage = 1;
-    document.getElementById('tableBody').innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Unesite kriterije i kliknite Prikaži</td></tr>';
-    document.getElementById('resultCount').textContent = '';
-    document.getElementById('pagination').innerHTML = '';
+    sessionStorage.removeItem(FILTER_KEY);
+    loadPartije();
 });
 
 // remove btnLogout and navUsername lines
@@ -196,5 +230,13 @@ document.querySelectorAll('input[type="date"]').forEach(input => {
     });
 });
 
-loadPartije();
+document.querySelectorAll('.dark-input').forEach(el => {
+    const event = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(event, () => {
+        debounce(() => { currentPage = 1; loadPartije(); });
+    });
+});
+
 loadSudovi();
+restoreFilterState();
+loadPartije();

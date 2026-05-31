@@ -209,6 +209,13 @@
 }
 .dodaj-novi-link:hover { text-decoration: underline; }
 
+/* ─── Readonly computed fields ───────────────────────── */
+.field-row input[readonly] {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+    cursor: default;
+}
+
 /* ─── Napomena ───────────────────────────────────────── */
 .napomena-row {
     margin-top: 14px;
