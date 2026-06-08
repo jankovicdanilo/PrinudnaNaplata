@@ -50,5 +50,18 @@ namespace PrinudnaNaplata.Controllers
 
             return Ok(result);
         }
+
+        [HttpPatch]
+        public async Task<IActionResult> QuickUpdateAsync([FromBody] CaseQuickUpdateRequestDto request)
+        {
+            var result = await caseService.QuickUpdateAsync(request);
+
+            if (!result.Success)
+            {
+                return NotFound(new { result.Message, result.ErrorCode });
+            }
+
+            return Ok(result);
+        }
     }
 }

@@ -2,6 +2,8 @@ const params = new URLSearchParams(window.location.search);
 const partijaId = params.get('id');
 let caseMeta = { duznikID: 0, klijentID: 0 };
 let originalCase = null;
+const g = (id) => document.getElementById(id);
+const numVal = (id) => { const v = g(id)?.value; return v !== '' && v != null ? parseFloat(v) : null; };
 
 if (!partijaId) window.location.href = 'partije.html';
 
@@ -14,10 +16,6 @@ document.querySelectorAll('#partijaTabs .nav-link').forEach(btn => {
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
 });
-
-function setLoading(show) {
-    document.getElementById('loadingOverlay').classList.toggle('show', show);
-}
 
 function showToast(type) {
     const el = document.getElementById(type === 'success' ? 'toastSuccess' : 'toastError');
@@ -98,9 +96,7 @@ async function loadDuznik(duznikID) {
 }
 
 function buildPayload() {
-    const g = (id) => document.getElementById(id);
     const dateVal = (id) => g(id)?.value || null;
-    const numVal = (id) => { const v = g(id)?.value; return v !== '' && v != null ? parseFloat(v) : null; };
     const chk = (id) => g(id)?.checked ?? false;
 
     return {
@@ -224,16 +220,14 @@ document.getElementById('btnSacuvaj').addEventListener('click', async () => {
     setLoading(true);
     try {
         const payload = buildPayload();
-        const res = await fetch(`${API_URL}/case`, {
+        const result = await apiFetch(`${API_URL}/case`, {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${getToken()}`
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
-        if (res.ok) {
+        if (result !== null) {
             showToast('success');
+            sessionStorage.setItem('partijeStale', '1');
         } else {
             showToast('error');
         }
@@ -246,11 +240,10 @@ document.getElementById('btnSacuvaj').addEventListener('click', async () => {
 });
 
 function recalcUkupno() {
-    const num = (id) => { const v = document.getElementById(id)?.value; return v !== '' && v != null ? parseFloat(v) : null; };
-    const osn = num('f_IznosPoPrigovoru') ?? num('f_IznosDuga') ?? 0;
-    const adv = num('f_ATPoPrigovoru')    ?? num('f_AdvTarifa')  ?? 0;
-    const sud = num('f_TaksaPoPrigovoru') ?? num('f_SudskeTakse') ?? 0;
-    const el = document.getElementById('f_TrenutniDug');
+    const osn = numVal('f_IznosPoPrigovoru') ?? numVal('f_IznosDuga') ?? 0;
+    const adv = numVal('f_ATPoPrigovoru')    ?? numVal('f_AdvTarifa')  ?? 0;
+    const sud = numVal('f_TaksaPoPrigovoru') ?? numVal('f_SudskeTakse') ?? 0;
+    const el = g('f_TrenutniDug');
     if (el) el.value = (osn + adv + sud).toFixed(2);
 }
 

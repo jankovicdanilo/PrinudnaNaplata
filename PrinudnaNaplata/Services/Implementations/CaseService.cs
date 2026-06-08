@@ -4,6 +4,7 @@ using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
 using PrinudnaNaplata.Services.Interfaces;
+using static Dapper.SqlMapper;
 
 namespace PrinudnaNaplata.Services.Implementations
 {
@@ -45,6 +46,26 @@ namespace PrinudnaNaplata.Services.Implementations
             }
 
             return Result<CaseResponseDto?>.Ok(result);
+        }
+
+        public async Task<Result> QuickUpdateAsync(CaseQuickUpdateRequestDto request)
+        {
+            var caseDomain = await caseRepository.GetByIdAsync(request.PartijaID);
+
+            if(caseDomain == null)
+            {
+                return Result.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
+            }
+
+            caseDomain.ResenjeBroj = request.ResenjeBroj;
+            caseDomain.IVb = request.IVb;
+            caseDomain.PredatoDana = request.PredatoDana;
+            caseDomain.DonetoDana = request.DonetoDana;
+            caseDomain.SudskeTakse = request.SudskeTakse;
+
+            await caseRepository.UpdateAsync(caseDomain);
+
+            return Result.Ok();
         }
 
         public async Task<Result<CaseUpdateResponseDto>> UpdateAsync(CaseUpdateRequestDto request)

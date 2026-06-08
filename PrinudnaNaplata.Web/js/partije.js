@@ -1,10 +1,5 @@
-
 let currentPage = 1;
-let debounceTimer;
-function debounce(fn, delay = 400) {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(fn, delay);
-}
+let currentItems = [];
 
 const FILTER_KEY = 'partije_filter_state';
 
@@ -114,12 +109,11 @@ async function loadPartije() {
 }
 
 async function loadSudovi() {
-    const response = await fetch(`${API_URL}/court`, {
-        headers: { 'Authorization': `Bearer ${getToken()}` }
-    });
-    const data = await response.json();
+    const result = await apiFetch(`${API_URL}/court`);
+    if (!result) return;
+
     const select = document.getElementById('f_sudid');
-    data.data.forEach(sud => {
+    result.forEach(sud => {
         const option = document.createElement('option');
         option.value = sud.sudID;
         option.textContent = sud.naziv;
@@ -176,28 +170,114 @@ function renderPagination(totalCount) {
     pagination.appendChild(createBtn('»', totalPages, currentPage === totalPages));
 }
 
-function renderTable(partije) {
-    const tbody = document.getElementById('tableBody');
+function escHtml(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
-    if (!partije || partije.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Nema rezultata</td></tr>';
-        return;
-    }
-
-    document.getElementById('resultCount').textContent = `${partije.length} rezultata`;
-
-    tbody.innerHTML = partije.map(p => `
-        <tr>
+function renderRow(p, editing = false) {
+    if (!editing) {
+        return `<tr data-id="${p.partijaID}">
             <td>${p.brojPartije ?? ''}</td>
             <td>${p.duznikIme ?? ''}</td>
             <td>${p.resenjeBroj ?? ''}</td>
             <td>${p.iVb ?? ''}</td>
             <td>${formatDate(p.predatoDana)}</td>
             <td>${formatDate(p.donetoDana)}</td>
-            <td>${p.sudskeTakse ? p.sudskeTakse.toFixed(2) : ''}</td>
-            <td><a href="partija.html?id=${p.partijaID}" class="btn-otvori">Otvori</a></td>
-        </tr>
-    `).join('');
+            <td>${p.sudskeTakse != null ? p.sudskeTakse.toFixed(2) : ''}</td>
+            <td class="text-nowrap">
+                <button class="btn-izmijeni" onclick="startEditRow(${p.partijaID})">Izmijeni</button>
+                <a href="partija.html?id=${p.partijaID}" class="btn-otvori">Otvori</a>
+            </td>
+        </tr>`;
+    }
+    return `<tr data-id="${p.partijaID}" class="row-editing">
+        <td>${p.brojPartije ?? ''}</td>
+        <td>${p.duznikIme ?? ''}</td>
+        <td><input class="tbl-input" id="ei_resenje_${p.partijaID}" value="${escHtml(p.resenjeBroj)}" /></td>
+        <td><input class="tbl-input" id="ei_ivb_${p.partijaID}" value="${escHtml(p.iVb)}" /></td>
+        <td><input class="tbl-input tbl-date" type="date" id="ei_predato_${p.partijaID}" value="${p.predatoDana ? p.predatoDana.substring(0, 10) : ''}" /></td>
+        <td><input class="tbl-input tbl-date" type="date" id="ei_donijeto_${p.partijaID}" value="${p.donetoDana ? p.donetoDana.substring(0, 10) : ''}" /></td>
+        <td><input class="tbl-input tbl-num" type="number" step="0.01" id="ei_takse_${p.partijaID}" value="${p.sudskeTakse ?? ''}" /></td>
+        <td class="text-nowrap">
+            <button class="btn-sacuvaj" id="ei_save_${p.partijaID}" onclick="saveEditRow(${p.partijaID})">Sačuvaj</button>
+            <button class="btn-odustani" onclick="cancelEditRow(${p.partijaID})">Odustani</button>
+            <a href="partija.html?id=${p.partijaID}" class="btn-otvori">Otvori</a>
+        </td>
+    </tr>`;
+}
+
+function renderTable(partije) {
+    const tbody = document.getElementById('tableBody');
+    if (!partije || partije.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Nema rezultata</td></tr>';
+        return;
+    }
+    currentItems = partije;
+    document.getElementById('resultCount').textContent = `${partije.length} rezultata`;
+    tbody.innerHTML = partije.map(p => renderRow(p)).join('');
+}
+
+function startEditRow(id) {
+    const p = currentItems.find(x => x.partijaID === id);
+    if (!p) return;
+    const tr = document.querySelector(`tr[data-id="${id}"]`);
+    if (tr) tr.outerHTML = renderRow(p, true);
+}
+
+function cancelEditRow(id) {
+    const p = currentItems.find(x => x.partijaID === id);
+    if (!p) return;
+    const tr = document.querySelector(`tr[data-id="${id}"]`);
+    if (tr) tr.outerHTML = renderRow(p, false);
+}
+
+async function saveEditRow(id) {
+    const saveBtn = document.getElementById(`ei_save_${id}`);
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '...'; }
+
+    const taksaRaw = document.getElementById(`ei_takse_${id}`)?.value;
+    const payload = {
+        partijaID:   id,
+        resenjeBroj: document.getElementById(`ei_resenje_${id}`)?.value || null,
+        iVb:         document.getElementById(`ei_ivb_${id}`)?.value || null,
+        predatoDana: document.getElementById(`ei_predato_${id}`)?.value || null,
+        donetoDana:  document.getElementById(`ei_donijeto_${id}`)?.value || null,
+        sudskeTakse: taksaRaw !== '' && taksaRaw != null ? parseFloat(taksaRaw) : null
+    };
+
+    try {
+        const result = await apiFetch(`${API_URL}/case`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (result !== null) {
+            const p = currentItems.find(x => x.partijaID === id);
+            if (p) {
+                p.resenjeBroj = payload.resenjeBroj;
+                p.iVb         = payload.iVb;
+                p.predatoDana = payload.predatoDana;
+                p.donetoDana  = payload.donetoDana;
+                p.sudskeTakse = payload.sudskeTakse;
+
+                const tr = document.querySelector(`tr[data-id="${id}"]`);
+                if (tr) tr.outerHTML = renderRow(p, false);
+                const savedTr = document.querySelector(`tr[data-id="${id}"]`);
+                if (savedTr) { 
+                    savedTr.classList.add('row-saved'); 
+                    setTimeout(() => savedTr.classList.remove('row-saved'), 1500); 
+                }
+            }
+        } else {
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Sačuvaj'; }
+            const tr = document.querySelector(`tr[data-id="${id}"]`);
+            if (tr) { tr.classList.add('row-error'); setTimeout(() => tr.classList.remove('row-error'), 1500); }
+        }
+    } catch (e) {
+        console.error(e);
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Sačuvaj'; }
+    }
 }
 
 document.getElementById('btnAdvanced').addEventListener('click', function () {
@@ -216,6 +296,8 @@ document.getElementById('btnPrikazi').addEventListener('click', () => {
 
 document.getElementById('btnReset').addEventListener('click', () => {
     document.querySelectorAll('.dark-input').forEach(el => el.value = '');
+    const klijent = document.getElementById('klijentDropdown');
+    if (klijent) { klijent.value = '0'; localStorage.setItem('selectedKlijent', '0'); }
     currentPage = 1;
     sessionStorage.removeItem(FILTER_KEY);
     loadPartije();
@@ -230,11 +312,18 @@ document.querySelectorAll('input[type="date"]').forEach(input => {
     });
 });
 
+const debouncedLoad = debounce(() => { currentPage = 1; loadPartije(); });
+
 document.querySelectorAll('.dark-input').forEach(el => {
     const event = el.tagName === 'SELECT' ? 'change' : 'input';
-    el.addEventListener(event, () => {
-        debounce(() => { currentPage = 1; loadPartije(); });
-    });
+    el.addEventListener(event, debouncedLoad);
+});
+
+window.addEventListener('pageshow', () => {
+    if (sessionStorage.getItem('partijeStale')) {
+        sessionStorage.removeItem('partijeStale');
+        loadPartije();
+    }
 });
 
 loadSudovi();

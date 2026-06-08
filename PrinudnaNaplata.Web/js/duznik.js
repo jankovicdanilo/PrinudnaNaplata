@@ -12,10 +12,6 @@ document.querySelectorAll('#duznikTabs .nav-link').forEach(btn => {
     });
 });
 
-function setLoading(show) {
-    document.getElementById('loadingOverlay').classList.toggle('show', show);
-}
-
 async function loadDuznik() {
     setLoading(true);
     try {
