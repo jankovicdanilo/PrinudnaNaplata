@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dužnik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/partija.css">
+    <link rel="stylesheet" href="css/duznik.css">
+</head>
+<body class="dark-body">
+
+    <div id="navbar"></div>
+
+    <div class="tab-bar">
+        <a href="partije.html" class="tab-link">Partije</a>
+        <a href="duznici.html" class="tab-link active">Dužnici</a>
+        <a href="#" class="tab-link">Šifrarnici</a>
+    </div>
+
+    <div class="page-content">
+        <div class="partija-card">
+
+            <!-- Top tabs -->
+            <ul class="nav-tabs-custom" id="duznikTabs">
+                <li class="nav-item"><button class="nav-link active" data-tab="osnovni">Osnovni podaci</button></li>
+                <li class="nav-item"><button class="nav-link" data-tab="clanovi">Članovi porodice</button></li>
+                <li class="nav-item"><button class="nav-link" data-tab="imovina">Vozilo i nekretnina</button></li>
+                <li class="nav-item"><button class="nav-link" data-tab="partije">Partije</button></li>
+                <li class="nav-item"><button class="nav-link" data-tab="kartica-dp">Kartica dužnik-povjerilac</button></li>
+                <li class="nav-item"><button class="nav-link" data-tab="kartica-pa">Kartica povjerilac-advokat</button></li>
+            </ul>
+
+            <!-- ══ TAB: Osnovni podaci ══ -->
+            <div class="tab-pane active" id="tab-osnovni">
+
+                <div class="partija-header">
+                    <a href="duznici.html" class="back-btn"><i class="bi bi-arrow-left"></i> Nazad</a>
+                    <div class="hdr-sep"></div>
+                    <div>
+                        <p class="partija-title" id="headerTitle">Dužnik</p>
+                        <p class="partija-subtitle" id="headerSubtitle">Učitavanje...</p>
+                    </div>
+                </div>
+
+                <div id="duznikCard">
+                    <p class="text-muted small">Učitavanje...</p>
+                </div>
+
+            </div>
+
+            <!-- ══ TAB: Članovi porodice ══ -->
+            <div class="tab-pane" id="tab-clanovi">
+                <p class="text-muted small mt-2">Članovi porodice — u razvoju.</p>
+            </div>
+
+            <!-- ══ TAB: Vozilo i nekretnina ══ -->
+            <div class="tab-pane" id="tab-imovina">
+                <p class="text-muted small mt-2">Vozilo i nekretnina — u razvoju.</p>
+            </div>
+
+            <!-- ══ TAB: Partije ══ -->
+            <div class="tab-pane" id="tab-partije">
+                <div id="partijeContent">
+                    <p class="text-muted small">Učitavanje...</p>
+                </div>
+            </div>
+
+            <!-- ══ TAB: Kartica dužnik-povjerilac ══ -->
+            <div class="tab-pane" id="tab-kartica-dp">
+                <p class="text-muted small mt-2">Kartica dužnik-povjerilac — u razvoju.</p>
+            </div>
+
+            <!-- ══ TAB: Kartica povjerilac-advokat ══ -->
+            <div class="tab-pane" id="tab-kartica-pa">
+                <p class="text-muted small mt-2">Kartica povjerilac-advokat — u razvoju.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/duznik-card.js"></script>
+    <script src="js/duznik.js"></script>
+</body>
+</html>

@@ -20,6 +20,19 @@ namespace PrinudnaNaplata.Controllers
             this.debtorFilterValidator = debtorFilterValidator;
         }
 
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
+        {
+            var result = await debtorService.GetByIdAsync(id);
+
+            if (!result.Success)
+            {
+                return NotFound(new { result.Message, result.ErrorCode });
+            }
+
+            return Ok(result);
+        }
+
         [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetAllAsync([FromQuery] DebtorFilterDto filter)

@@ -1,11 +1,3 @@
-
-let debounceTimer;
-
-function debounce(fn, delay = 400){
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(fn, delay);
-}
-
 let currentPage = 1;
 
 function getFilters() {
@@ -126,9 +118,9 @@ document.getElementById('btnPrikazi').addEventListener('click', () => {
 });
 
 document.getElementById('btnReset').addEventListener('click', () => {
-    document.querySelectorAll('.dark-input').forEach(el => {
-        el.value = '';
-    });
+    document.querySelectorAll('.dark-input').forEach(el => el.value = '');
+    const klijent = document.getElementById('klijentDropdown');
+    if (klijent) { klijent.value = '0'; localStorage.setItem('selectedKlijent', '0'); }
     currentPage = 1;
     loadDuznici();
 });
@@ -136,11 +128,8 @@ document.getElementById('btnReset').addEventListener('click', () => {
 initNavbar(() => { currentPage = 1; loadDuznici(); });
 loadDuznici();
 
+const debouncedLoad = debounce(() => { currentPage = 1; loadDuznici(); });
+
 document.querySelectorAll('.dark-input').forEach(el => {
-    el.addEventListener('input', () => {
-        debounce(() =>{
-            currentPage = 1;
-            loadDuznici();
-        });
-    });
+    el.addEventListener('input', debouncedLoad);
 });

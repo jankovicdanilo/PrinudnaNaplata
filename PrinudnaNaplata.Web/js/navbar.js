@@ -5,8 +5,7 @@ function renderNavbar() {
                 <div style="flex: 1;"></div>
                 <span class="navbar-brand fw-500 mb-0">Prinudna Naplata</span>
                 <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
-                    <select id="klijentDropdown" class="form-select form-select-sm dark-input" style="width: auto;">
-                    </select>
+                    <select id="klijentDropdown" class="form-select form-select-sm dark-input" style="width: auto;"></select>
                     <div class="dropdown">
                         <a href="#" class="dropdown-toggle" id="navUsername" data-bs-toggle="dropdown"
                         style="color:#fff; font-size:14px; text-decoration:none; padding: 0;">
