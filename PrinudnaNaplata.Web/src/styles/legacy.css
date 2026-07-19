@@ -1,0 +1,813 @@
+/* ════════════════════════════════════════════════════════
+   Ported verbatim from css/style.css
+   ════════════════════════════════════════════════════════ */
+
+/* ─── LOGIN ─────────────────────────────────────────── */
+body.login-body {
+    background: #81c0b3;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.login-card {
+    background: #ffffff;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    background: #2563eb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 24px;
+    color: #fff;
+}
+
+.brand h1 {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1e293b;
+    margin: 0 0 4px;
+}
+
+.brand p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.text-primary {
+    color: #2563eb !important;
+}
+
+/* ─── SHARED INPUTS ──────────────────────────────────── */
+.dark-input {
+    background-color: #f8fafc !important;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 8px;
+    color: #1e293b !important;
+    padding-right: 36px;
+}
+
+.dark-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.dark-input::placeholder {
+    color: #94a3b8;
+}
+
+.form-select.dark-input {
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding-right: 36px;
+}
+
+.form-select.dark-input option {
+    background: #ffffff;
+    color: #1e293b;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────── */
+body.dark-body {
+    background: #81c0b3;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.navbar-custom {
+    background: #81c0b3;
+    border-bottom: 0.5px solid #6aab9e;
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+}
+
+.tab-bar {
+     background: #81c0b3;
+    border-bottom: 0.5px solid #6aab9e;
+    display: flex;
+    gap: 0;
+    padding: 0 1.5rem;
+}
+
+.tab-link {
+     color: #ffffff;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s
+}
+
+.tab-link:hover { color: #1e293b; }
+
+.tab-link.active {
+    color: #1e293b;
+    border-bottom-color: #1e293b;
+}
+
+.page-content {
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ─── SIDEBAR ────────────────────────────────────────── */
+.app-layout {
+    display: flex;
+    height: calc(100vh - 96px);
+}
+
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: #ffffff;
+    border-right: 0.5px solid #cbd5e1;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.sidebar-inner {
+    padding: 1rem;
+}
+
+.sidebar .filter-group {
+    margin-bottom: 0.75rem;
+}
+
+.sidebar .filter-group label {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.sidebar-divider {
+    height: 0.5px;
+    background: #e2e8f0;
+    margin: 1rem 0;
+}
+
+.sidebar-actions {
+    padding-top: 0.5rem;
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+    height: 100%;
+    min-width: 0;
+}
+
+/* ─── CARDS ──────────────────────────────────────────── */
+.filter-card, .results-card {
+    background: #ffffff;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 1.25rem;
+    height: fit-content;
+}
+
+.results-card {
+    height: 100%;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+/* ─── TABLE ──────────────────────────────────────────── */
+.dark-table {
+    color: #1e293b;
+    border-color: #e2e8f0;
+    font-size: 14px;
+}
+
+.dark-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 12px;
+    border-color: #e2e8f0;
+    padding: 10px 12px;
+}
+
+.dark-table tbody tr {
+    border-color: #e2e8f0;
+    transition: background 0.1s;
+}
+
+.dark-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.dark-table td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    border-color: #e2e8f0;
+}
+
+/* ─── BUTTONS ────────────────────────────────────────── */
+.btn-otvori {
+    font-size: 12px;
+    padding: 3px 10px;
+    color: #2563eb;
+    border: 0.5px solid #2563eb;
+    border-radius: 6px;
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.15s;
+}
+
+.btn-otvori:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+.page-btn {
+    padding: 4px 10px;
+    font-size: 13px;
+    background: #f8fafc;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 6px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.page-btn:hover, .page-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+.filter-label {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.adv-section-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.filter-group {
+    margin-bottom: 0.6rem;
+}
+
+#pagination {
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.page-ellipsis {
+    padding: 0 6px;
+    color: #aaa;
+    line-height: 1;
+    align-self: flex-end;
+}
+
+/* ─── INLINE ROW EDIT ────────────────────────────────── */
+.btn-izmijeni {
+    font-size: 12px;
+    padding: 3px 10px;
+    color: #64748b;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-right: 4px;
+}
+
+.btn-izmijeni:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.btn-sacuvaj {
+    font-size: 12px;
+    padding: 3px 10px;
+    color: #16a34a;
+    border: 0.5px solid #16a34a;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-right: 4px;
+}
+
+.btn-sacuvaj:hover:not(:disabled) {
+    background: #16a34a;
+    color: #fff;
+}
+
+.btn-sacuvaj:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.btn-odustani {
+    font-size: 12px;
+    padding: 3px 10px;
+    color: #dc2626;
+    border: 0.5px solid #dc2626;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-right: 4px;
+}
+
+.btn-odustani:hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+.tbl-input {
+    font-size: 13px;
+    padding: 2px 6px;
+    height: 26px;
+    border: 0.5px solid #94a3b8;
+    border-radius: 4px;
+    background: #fff;
+    color: #1e293b;
+    width: 100%;
+    min-width: 70px;
+}
+
+.tbl-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.tbl-date { width: 118px; min-width: 118px; }
+.tbl-num  { width: 80px;  min-width: 60px; }
+
+.row-editing td { background: #f8fafc; }
+
+.row-saved td   { background: #dcfce7 !important; transition: background 0.4s; }
+.row-error td   { background: #fee2e2 !important; transition: background 0.4s; }
+
+@media (max-width: 767.98px) {
+    .page-content {
+        padding: 0.75rem;
+    }
+    .filter-card, .results-card {
+        padding: 0.75rem;
+    }
+}
+
+/* ════════════════════════════════════════════════════════
+   Ported verbatim from css/partija.css
+   ════════════════════════════════════════════════════════ */
+
+/* ─── Card ───────────────────────────────────────────── */
+.partija-card {
+    background: #ffffff;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ─── Tabs ───────────────────────────────────────────── */
+.nav-tabs-custom {
+    list-style: none;
+    margin: 0;
+    padding: 0 16px;
+    display: flex;
+    border-bottom: 0.5px solid #e2e8f0;
+    background: #f8fafc;
+}
+.nav-tabs-custom .nav-item { margin: 0; }
+.nav-tabs-custom .nav-link {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 16px;
+    background: none;
+    cursor: pointer;
+}
+.nav-tabs-custom .nav-link:hover { color: #1e293b; }
+.nav-tabs-custom .nav-link.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+/* ─── Tab panes ──────────────────────────────────────── */
+.tab-pane { display: none; padding: 16px; }
+.tab-pane.active { display: block; }
+
+/* ─── Header row ─────────────────────────────────────── */
+.partija-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid #e2e8f0;
+}
+.back-btn {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.back-btn:hover { color: #1e293b; }
+.hdr-sep { width: 1px; height: 20px; background: #cbd5e1; flex-shrink: 0; }
+.partija-title  { font-size: 16px; font-weight: 600; color: #1e293b; margin: 0; }
+.partija-subtitle { font-size: 12px; color: #81c0b3; margin: 0; }
+
+/* ─── 4-column grid ──────────────────────────────────── */
+.partija-columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+}
+.col-data {
+    padding: 0 14px;
+    border-right: 0.5px solid #e2e8f0;
+    min-width: 0;
+    overflow: hidden;
+}
+.col-data:first-child { padding-left: 0; }
+.col-data:last-child  { border-right: none; padding-right: 0; }
+
+/* ─── Field row (label + input) ──────────────────────── */
+.field-row {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    margin-bottom: 3px;
+    gap: 4px;
+}
+.fl {
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+    width: 90px;
+    min-width: 90px;
+    text-align: right;
+    padding-right: 5px;
+    flex-shrink: 0;
+}
+.field-row input,
+.field-row select {
+    flex: 1;
+    min-width: 0;
+    height: 22px;
+    font-size: 12px;
+    padding: 0 5px;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 3px;
+    background: #f8fafc;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+.field-row select { cursor: pointer; }
+.field-row input:focus,
+.field-row select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+.field-row input[type="date"] {
+    flex: none;
+    width: 118px;
+}
+.col-data:first-child .field-row input[type="text"],
+.col-data:first-child .field-row input[type="number"] {
+    max-width: 160px;
+}
+
+/* Indented date rows under checkboxes (cols 2-4) */
+.field-row.indent { padding-left: 18px; }
+.field-row.indent .fl { width: 72px; min-width: 72px; }
+
+/* ─── Amount row (dual input: main + po prig.) ───────── */
+.amount-row {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    margin-bottom: 3px;
+    gap: 3px;
+}
+.amount-row .fl { width: 80px; min-width: 80px; }
+.amount-row input {
+    height: 22px;
+    font-size: 12px;
+    padding: 0 5px;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 3px;
+    background: #f8fafc;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+.amount-row input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+.amount-main  { flex: 1; min-width: 0; }
+.amount-small { flex: 1; min-width: 0; }
+.fl-sub {
+    font-size: 10px;
+    color: #94a3b8;
+    white-space: nowrap;
+    padding: 0 2px;
+    flex-shrink: 0;
+}
+
+/* ─── Checkbox row ───────────────────────────────────── */
+.check-row {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+    gap: 5px;
+    padding: 1px 0;
+}
+.check-row input[type="checkbox"] {
+    accent-color: #2563eb;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin: 0;
+}
+.check-row label {
+    font-size: 12px;
+    color: #1e293b;
+    cursor: pointer;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* ─── Column divider ─────────────────────────────────── */
+.col-div {
+    height: 0.5px;
+    background: #e2e8f0;
+    margin: 7px 0;
+}
+
+/* ─── Sub-section title ──────────────────────────────── */
+.sub-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin: 0 0 6px;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* ─── Dodaj novi link ────────────────────────────────── */
+.dodaj-novi-link {
+    font-size: 11px;
+    color: #2563eb;
+    text-decoration: none;
+}
+.dodaj-novi-link:hover { text-decoration: underline; }
+
+/* ─── Readonly computed fields ───────────────────────── */
+.field-row input[readonly] {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+    cursor: default;
+}
+
+/* ─── Napomena ───────────────────────────────────────── */
+.napomena-row {
+    margin-top: 14px;
+    align-items: flex-start;
+}
+.napomena-row .fl { padding-top: 4px; }
+.napomena-row textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    font-size: 12px;
+    padding: 4px 6px;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 3px;
+    background: #f8fafc;
+    color: #1e293b;
+    resize: vertical;
+    box-sizing: border-box;
+}
+.napomena-row textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* ─── Action bar ─────────────────────────────────────── */
+.action-bar {
+    display: flex;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 0.5px solid #e2e8f0;
+    margin-top: 14px;
+}
+
+/* ─── Loading overlay ────────────────────────────────── */
+.loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+.loading-overlay.show { display: flex; }
+
+/* ─── Alert toast ────────────────────────────────────── */
+.alert-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 250px;
+    display: none;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 960px) {
+    .partija-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+    .col-data:nth-child(2) { border-right: none; padding-right: 0; }
+    .col-data:nth-child(3) { padding-left: 0; border-top: 0.5px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+    .col-data:nth-child(4) { border-right: none; padding-right: 0; border-top: 0.5px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+}
+@media (max-width: 580px) {
+    .partija-columns { grid-template-columns: 1fr; }
+    .col-data { padding: 0 0 10px 0 !important; border-right: none !important; border-bottom: 0.5px solid #e2e8f0; margin-top: 0 !important; }
+    .col-data:last-child { border-bottom: none; padding-bottom: 0; }
+}
+
+/* ════════════════════════════════════════════════════════
+   Ported verbatim from css/duznik.css
+   ════════════════════════════════════════════════════════ */
+
+/* ─── Info bar (partija.html — above the 4-column form) ─── */
+.dk-info-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border: 0.5px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+.dk-info-bar.show { display: flex; }
+.dk-info-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.dk-info-sep { font-size: 12px; color: #cbd5e1; }
+.dk-info-addr { font-size: 12px; color: #64748b; }
+
+/* ─── Shared debtor card ─────────────────────────────── */
+.dk-card { max-width: 440px; }
+
+.dk-row {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 0;
+    border-bottom: 0.5px solid #f1f5f9;
+}
+.dk-label {
+    width: 130px;
+    min-width: 130px;
+    font-size: 12px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+.dk-value {
+    flex: 1;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+/* ─── Read-only checkbox indicator ──────────────────── */
+.dk-check {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 2px;
+    background: #f8fafc;
+    vertical-align: middle;
+    position: relative;
+    flex-shrink: 0;
+}
+.dk-check.checked {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+.dk-check.checked::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 4px;
+    height: 7px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+}
+
+/* ─── Action buttons row ─────────────────────────────── */
+.dk-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: 4px;
+}
+
+/* ─── Duznik page card (reuses partija-card structure) ─ */
+.duznik-card {
+    background: #ffffff;
+    border: 0.5px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ════════════════════════════════════════════════════════
+   Ported verbatim from partije.html's inline <style> block
+   ════════════════════════════════════════════════════════ */
+.adv-select { font-size: 12px; padding: 3px 6px; height: 28px; }
+.adv-input  { font-size: 12px; padding: 3px 6px; height: 28px; }
+.adv-label  { font-size: 11px; margin-bottom: 5px; color: #adb5bd; display: block; }
+.adv-group  { margin-bottom: 12px; }
+.adv-title  { font-size: 11px; font-weight: 600; text-transform: uppercase;
+              letter-spacing: .05em; color: #6c757d; margin: 10px 0 6px; }
