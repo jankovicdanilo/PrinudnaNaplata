@@ -95,7 +95,7 @@ export default function LoginPage() {
 
         {error && <div className="alert alert-danger mb-3">{error}</div>}
 
-        <button className="btn btn-primary w-100" onClick={handleLogin}>
+        <button className="btn btn-primary w-full" onClick={handleLogin}>
           Prijavi se
         </button>
 

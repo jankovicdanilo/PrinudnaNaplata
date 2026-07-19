@@ -57,7 +57,7 @@ export default function ResetPasswordPage() {
             onChange={(e) => setConfirm(e.target.value)}
           />
         </div>
-        <button className="btn btn-primary w-100" onClick={resetPassword}>
+        <button className="btn btn-primary w-full" onClick={resetPassword}>
           Promijeni lozinku
         </button>
       </div>

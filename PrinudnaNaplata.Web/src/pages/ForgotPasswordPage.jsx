@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <button className="btn btn-primary w-100" onClick={sendReset}>
+        <button className="btn btn-primary w-full" onClick={sendReset}>
           Pošalji link
         </button>
         <div className="mt-3 text-center">

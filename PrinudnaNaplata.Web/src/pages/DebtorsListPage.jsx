@@ -190,10 +190,10 @@ export default function DebtorsListPage() {
             </div>
 
             <div className="sidebar-actions">
-              <button className="btn btn-primary w-100" onClick={handlePrikazi}>
+              <button className="btn btn-primary w-full" onClick={handlePrikazi}>
                 <i className="bi bi-search"></i> Prikaži
               </button>
-              <button className="btn btn-outline-secondary w-100 mt-2" onClick={handleReset}>
+              <button className="btn btn-outline-secondary w-full mt-2" onClick={handleReset}>
                 <i className="bi bi-x-circle"></i> Resetuj
               </button>
             </div>
