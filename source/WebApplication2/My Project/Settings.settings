@@ -1,0 +1,31 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+  <Profiles />
+  <Settings>
+    <Setting Name="NaplataFirma" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">NALAŽE SE BLAGAJNI ##firma_pojedinacno## koja Dužniku ##duznik_pojedinacno## isplaćuje mjesečna primanja, da svakomjesečno oduzima 50% mjesečnih primanja Dužnika i uplaćuje ih na gorenaveden tekući račun Povjerioca, sve do potpunog namirenja iznosa potraživanja, skupa sa svim troškovima izvršenja  i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+    <Setting Name="NaplataPenzija" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">NALAŽE SE BLAGAJNI Fonda PIO koja Dužniku ##duznik_pojedinacno## isplaćuje mjesečna primanja, a identifikacioni – matični broj Dužnika u evidenciji Fonda PIO je ##licni_broj_pojedinacno## da svakomjesečno oduzima 50% mjesečnih primanja Dužnika ##duznik_pojedinacno## i uplaćuje ih na gorenaveden tekući račun Povjerioca, sve do potpunog namirenja iznosa potraživanja, skupa sa svim troškovima izvršenja i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+    <Setting Name="NaplataNekretnina" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Ukoliko se dug ne bude mogao naplatiti na gorenavedeni način, pristupit će se naplati duga putem prodaje nepokretne imovine Dužnika ##duznik_pojedinacno## upisane u katastru nepokretnosti  i to : 
+##nekretnina_pojedinacno##
+te će se na taj način naplatiti gorenavedeni iznosi skupa sa svim troškovima izvršenja i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+    <Setting Name="NaplataVozilo" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Ukoliko se dug ne bude mogao naplatiti na gorenavedeni način, pristupit će se naplati duga putem procjene i prodaje pokretne imovine Dužnika ##duznik_pojedinacno## i to automobila marke ##vozilo_pojedinacno##, vlasništvo Dužnika ##duznik_pojedinacno##, te će se na taj način naplatiti gorenavedeni iznosi, skupa sa svim troškovima izvršenja  i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+    <Setting Name="NaplataZabranjuje" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">ZABRANJUJE SE DUŽNIKU da raspolaže svojim mjesečnim primanjima u visini od 50%, koji se ima oduzimati svakomjesečno sve do potpunog namirenja iznosa potraživanja, skupa sa svim troškovima izvršenja i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+    <Setting Name="NaplataBanka" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Ukoliko Dužnik ne uplati dobrovoljno gorenavedene iznose u ostavljenom roku od 8 dana pristupit će se blokadi i prenosu gorenavedenih novčanih sredstava sa tekućih računa Dužnika koji se vode kod svih poslovnih banaka na teritoriji Crne Gore i prenosu tih sredstava na tekući račun Povjerioca, te će se na taj način naplatiti gorenavedeni iznosi, skupa sa svim troškovima izvršenja i svim zakosnkim zateznim kamatama do dana isplate, te će se na taj način naplatiti gorenavedeni iznosi skupa sa svim troškovima izvršenja i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+    <Setting Name="NaplataSamoNekretnina" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Ukoliko Dužnik ne uplati dobrovoljno gorenavedene iznose u ostavljenom roku od 8 dana, pristupit će se naplati duga putem prodaje nepokretne imovine Dužnika ##duznik_pojedinacno## upisane u katastru nepokretnosti  i to : 
+##nekretnina_pojedinacno##
+te će se na taj način naplatiti gorenavedeni iznosi skupa sa svim troškovima izvršenja i svim zakonskim zateznim kamatama do dana isplate.</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,99 @@
+﻿<%@ Master Language="C#" AutoEventWireup="false" CodeBehind="Site.master.cs" Inherits="WebApplication2.Site" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title>Sistem za evidenciju prinudne naplate</title>
+    <link href="~/Styles/Site.css?v=1" rel="stylesheet" type="text/css" />
+    <link href="jquery-ui-1.12.1.custom/jquery-ui.css" rel="stylesheet" />
+    <script type="text/javascript" src="jquery-ui-1.12.1.custom/external/jquery/jquery.js"></script>
+    <script type="text/javascript" src="jquery-ui-1.12.1.custom/jquery-ui.js"></script>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server">
+    <div class="page">
+        <div class="header">
+            <div class="loginDisplay" style="padding: 0px 5px 0px 5px">
+                <asp:SqlDataSource ID="SqlDataSource2" runat="server" 
+                    ConnectionString="<%$ ConnectionStrings:partijeConnectionStringDuznici %>" 
+                    SelectCommand="SELECT TOP 1 KlijentID FROM PravaPristupaKlijent WHERE UserName = @UserName">
+                    <SelectParameters>
+                        <asp:SessionParameter Name="UserName" SessionField="UserName" />
+                    </SelectParameters>
+                </asp:SqlDataSource>
+                <asp:SqlDataSource ID="SqlDataSource3" runat="server" 
+                    ConnectionString="<%$ ConnectionStrings:partijeConnectionStringDuznici %>" SelectCommand="select Izmjena from PravaPristupaKlijent
+where UserName = @UserName and KlijentID = @KlijentID">
+                    <SelectParameters>
+                        <asp:SessionParameter DefaultValue="" Name="UserName" SessionField="UserName" />
+                        <asp:SessionParameter DefaultValue="-1" Name="KlijentID" 
+                            SessionField="KlijentID" />
+                    </SelectParameters>
+                </asp:SqlDataSource>
+                <asp:LoginView ID="HeadLoginView" runat="server" EnableViewState="false" OnViewChanged="HeadLoginView_ViewChanged">
+                    <AnonymousTemplate>
+                        [ <a href="~/Account/Login.aspx" ID="HeadLoginStatus" runat="server">Prijava</a> ]
+                    </AnonymousTemplate>
+                    <LoggedInTemplate>
+                        Prijavljeni ste kao <span class="bold"><asp:LoginName ID="HeadLoginName" runat="server" /></span>
+                        .
+                        [ <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Odjavljivanje" LogoutPageUrl="~/"/> ]
+                    </LoggedInTemplate>
+                </asp:LoginView>
+
+                <br />
+                <asp:HyperLink id="lblKlijent" runat="server" Visible="False">[lblKlijent]</asp:HyperLink>
+                <asp:DropDownList ID="DropDownList1" runat="server" AutoPostBack="True" 
+                    DataSourceID="SqlDataSource1" DataTextField="Naziv" DataValueField="KlijentID" OnSelectedIndexChanged="DropDownList1_SelectedIndexChanged">
+                </asp:DropDownList>
+
+            </div>
+
+            <div class="clear hideSkiplink">
+                <asp:Menu ID="NavigationMenu" runat="server" CssClass="menu" EnableViewState="false" IncludeStyleBlock="false" Orientation="Horizontal">
+                    <Items>
+                        <asp:MenuItem NavigateUrl="~/Default.aspx" Text="Naslovna strana" 
+                            Value="Naslovna strana"/>
+                        <asp:MenuItem NavigateUrl="~/Duznici.aspx" Text="Dužnici" Value="Duznici"/>
+                        <asp:MenuItem NavigateUrl="~/ExcelImport.aspx" Text="Excel import" 
+                            Value="Excel import"></asp:MenuItem>
+                        <asp:MenuItem NavigateUrl="~/FormiranjePartija.aspx" Text="Formiranje partija" 
+                            Value="FormiranjePartija"></asp:MenuItem>
+                        <asp:MenuItem NavigateUrl="~/Partije.aspx" Text="Partije" Value="Partije">
+                        </asp:MenuItem>
+                        <asp:MenuItem NavigateUrl="~/Fakture.aspx" Text="Fakture" Value="Fakture">
+                        </asp:MenuItem>
+                        <asp:MenuItem NavigateUrl="~/Sifarnici.aspx" Text="Šifrarnici" 
+                            Value="Sifarnici">
+                        </asp:MenuItem>
+                        <asp:MenuItem Text="Upload" Value="Upload" 
+                            NavigateUrl="~/Upload.aspx"></asp:MenuItem>
+                        <asp:MenuItem NavigateUrl="~/Uputstvo.aspx" Text="Uputstvo..." 
+                            Value="Uputstvo...">
+                        </asp:MenuItem>
+                    </Items>
+                </asp:Menu>
+            </div>
+        </div>
+        <div class="main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" OnLoad="Page_Load"/>
+            <asp:SqlDataSource ID="SqlDataSource1" runat="server" 
+                ConnectionString="<%$ ConnectionStrings:partijeConnectionStringDuznici %>" 
+                SelectCommand="SELECT k.[KlijentID], k.[Naziv] FROM [Klijent] k join PravaPristupaKlijent pp on pp.KlijentID = k.KlijentID
+where pp.UserName = @UserName">
+                <SelectParameters>
+                    <asp:SessionParameter Name="UserName" SessionField="UserName" />
+                </SelectParameters>
+            </asp:SqlDataSource>
+        </div>
+        <div class="clear">
+        </div>
+    </div>
+    <div class="footer">
+        
+    </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Ukoliko se dug ne bude mogao naplatiti na gorenavedeni način, pristupit će se naplati duga putem prodaje nepokretne imovine Dužnika ##duznik_pojedinacno## upisane u katastru nepokretnosti  i to : 
+##nekretnina_pojedinacno##
+te će se na taj način naplatiti gorenavedeni iznosi skupa sa svim troškovima izvršenja i svim zakonskim zateznim kamatama do dana isplate.

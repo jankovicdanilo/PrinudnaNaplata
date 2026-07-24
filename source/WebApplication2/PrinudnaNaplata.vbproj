@@ -1,0 +1,561 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{490111C8-52A5-4A49-9570-538ACE4D4B72}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>WebApplication2</RootNamespace>
+    <AssemblyName>WebApplication2</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>WebApplication2.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>WebApplication2.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Microsoft Visual Studio 12.0\ReportViewer\Microsoft.ReportViewer.WebForms.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Collections.Specialized" />
+    <Import Include="System.Configuration" />
+    <Import Include="System.Text" />
+    <Import Include="System.Text.RegularExpressions" />
+    <Import Include="System.Web" />
+    <Import Include="System.Web.Caching" />
+    <Import Include="System.Web.SessionState" />
+    <Import Include="System.Web.Security" />
+    <Import Include="System.Web.Profile" />
+    <Import Include="System.Web.UI" />
+    <Import Include="System.Web.UI.WebControls" />
+    <Import Include="System.Web.UI.WebControls.WebParts" />
+    <Import Include="System.Web.UI.HtmlControls" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\AjaxControlToolkit.dll" />
+    <Content Include="bin\ClosedXML.dll" />
+    <Content Include="bin\ClosedXML.pdb" />
+    <Content Include="bin\ClosedXML.xml" />
+    <Content Include="bin\Microsoft.ReportViewer.WebForms.dll" />
+    <Content Include="bin\WebApplication2.dll" />
+    <Content Include="bin\WebApplication2.pdb" />
+    <Content Include="bin\WebApplication2.xml" />
+    <Content Include="Default.aspx" />
+    <Content Include="About.aspx" />
+    <Content Include="Account\ChangePassword.aspx" />
+    <Content Include="Account\ChangePasswordSuccess.aspx" />
+    <Content Include="Account\Login.aspx" />
+    <Content Include="Account\Register.aspx" />
+    <Content Include="ExcelImport.aspx" />
+    <Content Include="Fakture.aspx" />
+    <Content Include="FileUpload\css\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="FileUpload\css\images\ui-bg_flat_55_fbec88_40x100.png" />
+    <Content Include="FileUpload\css\images\ui-bg_glass_75_d0e5f5_1x400.png" />
+    <Content Include="FileUpload\css\images\ui-bg_glass_85_dfeffc_1x400.png" />
+    <Content Include="FileUpload\css\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="FileUpload\css\images\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
+    <Content Include="FileUpload\css\images\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
+    <Content Include="FileUpload\css\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="FileUpload\css\images\ui-icons_217bc0_256x240.png" />
+    <Content Include="FileUpload\css\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="FileUpload\css\images\ui-icons_469bdd_256x240.png" />
+    <Content Include="FileUpload\css\images\ui-icons_6da8d5_256x240.png" />
+    <Content Include="FileUpload\css\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="FileUpload\css\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="FileUpload\css\images\ui-icons_f9bd01_256x240.png" />
+    <Content Include="FileUpload\css\jquery-ui-1.8.21.custom.css" />
+    <Content Include="FileUpload\css\jquery-ui-1.9.0.custom.css" />
+    <Content Include="FileUpload\css\jquery.fileupload-ui.css" />
+    <Content Include="FileUpload\css\jquery.ui.all.css" />
+    <Content Include="FileUpload\css\style.css" />
+    <Content Include="FileUpload\images\pbar-ani.gif" />
+    <Content Include="FileUpload\js\application.js" />
+    <Content Include="FileUpload\js\jquery-1.7.2.min.js" />
+    <Content Include="FileUpload\js\jquery.fileupload-ui.js" />
+    <Content Include="FileUpload\js\jquery.fileupload.js" />
+    <Content Include="FileUpload\js\jquery.iframe-transport.js" />
+    <Content Include="FileUpload\js\jquery.tmpl.min.js" />
+    <Content Include="FileUpload\js\jQuery\1.8.13\jquery-ui.min.js" />
+    <Content Include="FileUpload\js\jQuery\1.8.2\jquery-1.8.2.js" />
+    <Content Include="FileUpload\js\jQuery\1.9.0\jquery-ui.js" />
+    <Content Include="FileUpload\js\jQuery\beta1\jquery.tmpl.min.js" />
+    <Content Include="FileUpload\js\jQuery\external\jquery.bgiframe-2.1.2.js" />
+    <Content Include="FormiranjePartija.aspx" />
+    <Content Include="img\m1.png" />
+    <Content Include="img\m2.png" />
+    <Content Include="Import.aspx" />
+    <Content Include="IzvjestajPartije.aspx" />
+    <Content Include="Duznici.aspx" />
+    <Content Include="Duznik.aspx" />
+    <Content Include="IzvjestajDuznici.aspx" />
+    <Content Include="Izvjestaji.aspx" />
+    <Content Include="jquery-ui-1.12.1.custom\AUTHORS.txt" />
+    <Content Include="jquery-ui-1.12.1.custom\external\jquery\jquery.js" />
+    <Content Include="jquery-ui-1.12.1.custom\images\ui-icons_444444_256x240.png" />
+    <Content Include="jquery-ui-1.12.1.custom\images\ui-icons_555555_256x240.png" />
+    <Content Include="jquery-ui-1.12.1.custom\images\ui-icons_777620_256x240.png" />
+    <Content Include="jquery-ui-1.12.1.custom\images\ui-icons_777777_256x240.png" />
+    <Content Include="jquery-ui-1.12.1.custom\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="jquery-ui-1.12.1.custom\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="jquery-ui-1.12.1.custom\index.html" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.css" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.js" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.min.css" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.min.js" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.structure.css" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.structure.min.css" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.theme.css" />
+    <Content Include="jquery-ui-1.12.1.custom\jquery-ui.theme.min.css" />
+    <Content Include="jquery-ui-1.12.1.custom\LICENSE.txt" />
+    <Content Include="NovaPartija.aspx" />
+    <Content Include="NoviClanPorodice.aspx" />
+    <Content Include="NoviDuznik.aspx" />
+    <Content Include="Partija.aspx" />
+    <Content Include="Partije.aspx" />
+    <Content Include="reports\Troskovnik.aspx" />
+    <Content Include="jquery-ui-1.12.1.custom\package.json" />
+    <Content Include="bin\WebApplication2.dll.config" />
+    <Content Include="Handler.ashx" />
+    <None Include="Scripts\jquery-1.4.4-vsdoc.js" />
+    <Content Include="Scripts\jquery-1.4.4.js" />
+    <Content Include="Scripts\jquery-1.4.4.min.js" />
+    <Content Include="Scripts\jquery.ui.core.js" />
+    <Content Include="Scripts\jquery.ui.core.min.js" />
+    <Content Include="Scripts\jquery.ui.datepicker.js" />
+    <Content Include="Scripts\jquery.ui.datepicker.min.js" />
+    <Content Include="Sifarnici.aspx" />
+    <Content Include="Styles\Site.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\jquery-1.4.1-vsdoc.js" />
+    <Content Include="Scripts\jquery-1.4.1.js" />
+    <Content Include="Scripts\jquery-1.4.1.min.js" />
+    <Content Include="Takse.aspx" />
+    <Content Include="NoviSud.aspx" />
+    <Content Include="PregledDuznika.aspx" />
+    <Content Include="Upload.aspx" />
+    <Content Include="Uputstvo.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.vb">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="About.aspx.vb">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Account\ChangePassword.aspx.designer.vb">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\ChangePassword.aspx.vb">
+      <DependentUpon>ChangePassword.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Account\ChangePasswordSuccess.aspx.designer.vb">
+      <DependentUpon>ChangePasswordSuccess.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\ChangePasswordSuccess.aspx.vb">
+      <DependentUpon>ChangePasswordSuccess.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Account\Login.aspx.designer.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Login.aspx.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Account\Register.aspx.designer.vb">
+      <DependentUpon>Register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Register.aspx.vb">
+      <DependentUpon>Register.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dsTroskovnik.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsTroskovnik.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ds_IzvjestajDuznici.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ds_IzvjestajDuznici.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ExcelImport.aspx.designer.vb">
+      <DependentUpon>ExcelImport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ExcelImport.aspx.vb">
+      <DependentUpon>ExcelImport.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Fakture.aspx.designer.vb">
+      <DependentUpon>Fakture.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Fakture.aspx.vb">
+      <DependentUpon>Fakture.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="FormiranjePartija.aspx.designer.vb">
+      <DependentUpon>FormiranjePartija.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormiranjePartija.aspx.vb">
+      <DependentUpon>FormiranjePartija.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Import.aspx.designer.vb">
+      <DependentUpon>Import.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Import.aspx.vb">
+      <DependentUpon>Import.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="IzvjestajPartije.aspx.designer.vb">
+      <DependentUpon>IzvjestajPartije.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IzvjestajPartije.aspx.vb">
+      <DependentUpon>IzvjestajPartije.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Duznici.aspx.designer.vb">
+      <DependentUpon>Duznici.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Duznici.aspx.vb">
+      <DependentUpon>Duznici.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Duznik.aspx.designer.vb">
+      <DependentUpon>Duznik.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Duznik.aspx.vb">
+      <DependentUpon>Duznik.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="IzvjestajDuznici.aspx.designer.vb">
+      <DependentUpon>IzvjestajDuznici.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IzvjestajDuznici.aspx.vb">
+      <DependentUpon>IzvjestajDuznici.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Izvjestaji.aspx.designer.vb">
+      <DependentUpon>Izvjestaji.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Izvjestaji.aspx.vb">
+      <DependentUpon>Izvjestaji.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\MyExtensions\MyWebExtension.vb">
+      <VBMyExtensionTemplateID>Microsoft.VisualBasic.Web.MyExtension</VBMyExtensionTemplateID>
+      <VBMyExtensionTemplateVersion>1.0.0.0</VBMyExtensionTemplateVersion>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="NovaPartija.aspx.designer.vb">
+      <DependentUpon>NovaPartija.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NovaPartija.aspx.vb">
+      <DependentUpon>NovaPartija.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="NoviClanPorodice.aspx.designer.vb">
+      <DependentUpon>NoviClanPorodice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NoviClanPorodice.aspx.vb">
+      <DependentUpon>NoviClanPorodice.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="NoviDuznik.aspx.designer.vb">
+      <DependentUpon>NoviDuznik.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NoviDuznik.aspx.vb">
+      <DependentUpon>NoviDuznik.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Partija.aspx.designer.vb">
+      <DependentUpon>Partija.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Partija.aspx.vb">
+      <DependentUpon>Partija.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Partije.aspx.designer.vb">
+      <DependentUpon>Partije.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Partije.aspx.vb">
+      <DependentUpon>Partije.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="prinudna_testdbDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>prinudna_testdbDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="reports\Troskovnik.aspx.designer.vb">
+      <DependentUpon>Troskovnik.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="reports\Troskovnik.aspx.vb">
+      <DependentUpon>Troskovnik.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Sifarnici.aspx.designer.vb">
+      <DependentUpon>Sifarnici.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sifarnici.aspx.vb">
+      <DependentUpon>Sifarnici.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.vb">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.vb">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NoviSud.aspx.designer.vb">
+      <DependentUpon>NoviSud.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NoviSud.aspx.vb">
+      <DependentUpon>NoviSud.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Takse.aspx.designer.vb">
+      <DependentUpon>Takse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Takse.aspx.vb">
+      <DependentUpon>Takse.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PregledDuznika.aspx.designer.vb">
+      <DependentUpon>PregledDuznika.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PregledDuznika.aspx.vb">
+      <DependentUpon>PregledDuznika.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="TraziPartije.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TraziPartije.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Upload.aspx.designer.vb">
+      <DependentUpon>Upload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Upload.aspx.vb">
+      <DependentUpon>Upload.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Uputstvo.aspx.designer.vb">
+      <DependentUpon>Uputstvo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Uputstvo.aspx.vb">
+      <DependentUpon>Uputstvo.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\Duznici.rdlc" />
+    <EmbeddedResource Include="reports\Partije.rdlc" />
+    <EmbeddedResource Include="reports\Troskovnik.rdlc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Account\Web.config" />
+    <None Include="dsTroskovnik.xsc">
+      <DependentUpon>dsTroskovnik.xsd</DependentUpon>
+    </None>
+    <None Include="dsTroskovnik.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsTroskovnik.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsTroskovnik.xss">
+      <DependentUpon>dsTroskovnik.xsd</DependentUpon>
+    </None>
+    <None Include="ds_IzvjestajDuznici.xsc">
+      <DependentUpon>ds_IzvjestajDuznici.xsd</DependentUpon>
+    </None>
+    <None Include="ds_IzvjestajDuznici.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ds_IzvjestajDuznici.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ds_IzvjestajDuznici.xss">
+      <DependentUpon>ds_IzvjestajDuznici.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\PublishProfiles\databasemart vps.pubxml" />
+    <None Include="My Project\PublishProfiles\ftp prinudna naplata hostgator.pubxml" />
+    <None Include="My Project\PublishProfiles\ftp prinudna naplata.pubxml" />
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Content Include="Site.Master" />
+    <None Include="prinudna_testdbDataSet.xsc">
+      <DependentUpon>prinudna_testdbDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="prinudna_testdbDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>prinudna_testdbDataSet.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="prinudna_testdbDataSet.xss">
+      <DependentUpon>prinudna_testdbDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Public\primjer.xls" />
+    <Content Include="TraziPartije.xsc">
+      <DependentUpon>TraziPartije.xsd</DependentUpon>
+    </Content>
+    <None Include="TraziPartije.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TraziPartije.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="TraziPartije.xss">
+      <DependentUpon>TraziPartije.xsd</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App\" />
+    <Folder Include="App_Data\" />
+    <Folder Include="bin\cs\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClosedXML\ClosedXML.csproj">
+      <Project>{bd5e6bfe-e837-4a35-bca9-39667d873a20}</Project>
+      <Name>ClosedXML</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>58553</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

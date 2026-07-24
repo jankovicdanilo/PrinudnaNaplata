@@ -128,7 +128,6 @@ body.dark-body {
 
 .navbar-brand {
     color: #ffffff !important;
-    white-space: nowrap;
 }
 
 .tab-bar {
@@ -157,6 +156,8 @@ body.dark-body {
 
 .page-content {
     padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 /* ─── SIDEBAR ────────────────────────────────────────── */
@@ -228,19 +229,7 @@ body.dark-body {
 }
 
 /* ─── TABLE ──────────────────────────────────────────── */
-.table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
 .dark-table {
-    width: 100%;
     color: #1e293b;
     border-color: #e2e8f0;
     font-size: 14px;
@@ -418,74 +407,12 @@ body.dark-body {
 .row-saved td   { background: #dcfce7 !important; transition: background 0.4s; }
 .row-error td   { background: #fee2e2 !important; transition: background 0.4s; }
 
-/* ─── Sidebar toggle (mobile only) ──────────────────── */
-.sidebar-toggle-btn {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    padding: 5px 12px;
-    background: #f8fafc;
-    border: 0.5px solid #cbd5e1;
-    border-radius: 6px;
-    color: #475569;
-    cursor: pointer;
-    margin-bottom: 0.75rem;
-    transition: background 0.15s;
-}
-.sidebar-toggle-btn:hover { background: #e2e8f0; }
-
-/* ─── Responsive ─────────────────────────────────────── */
-/* Tablet: shrink sidebar */
-@media (max-width: 1024px) {
-    .sidebar {
-        width: 220px;
-        min-width: 220px;
-    }
-}
-
-/* Mobile: stack layout, collapsible sidebar */
 @media (max-width: 767.98px) {
     .page-content {
         padding: 0.75rem;
     }
     .filter-card, .results-card {
         padding: 0.75rem;
-    }
-    .app-layout {
-        flex-direction: column;
-        height: auto;
-        min-height: calc(100vh - 96px);
-    }
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        height: auto;
-        border-right: none;
-        border-bottom: 0.5px solid #cbd5e1;
-        overflow: hidden;
-    }
-    .sidebar.sidebar-mobile-hidden {
-        display: none;
-    }
-    .main-content {
-        height: auto;
-        overflow-y: visible;
-        padding: 0.75rem;
-    }
-    .sidebar-toggle-btn {
-        display: flex;
-    }
-    .navbar-brand {
-        font-size: 14px;
-    }
-    .tab-bar {
-        padding: 0 0.5rem;
-        overflow-x: auto;
-    }
-    .tab-link {
-        white-space: nowrap;
-        padding: 0.75rem 0.75rem;
     }
 }
 

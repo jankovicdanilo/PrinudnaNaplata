@@ -1,5 +1,7 @@
 ﻿using Dapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using PrinudnaNaplata.Data;
 using PrinudnaNaplata.Domain;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
@@ -11,10 +13,16 @@ namespace PrinudnaNaplata.Repositories.Implementations
     public class CaseRepository : ICaseRepository
     {
         private readonly string? connectionString;
+        private readonly AppDbContext dbContext;
 
-        public CaseRepository(IConfiguration configuration)
+        public CaseRepository(IConfiguration configuration, AppDbContext dbContext)
         {
             connectionString = configuration.GetConnectionString("DefaultConnection");
+            this.dbContext = dbContext;
+        }
+        public async Task<Partija?> GetByIdAsync(int id)
+        {
+            return await dbContext.Partije.FirstOrDefaultAsync(x => x.PartijaID == id);
         }
 
         public async Task<PagedResult<CaseListItemDto>> GetAllAsync(CaseFilterDto filter)
@@ -28,8 +36,11 @@ namespace PrinudnaNaplata.Repositories.Implementations
                                 DuznikID,
                                 SUM(Coalesce(IznosPoPrigovoru, IznosDuga, 0))
                                 + SUM(Coalesce(ATPoPrigovoru,AdvTarifa, 0))
-                                + SUM(Coalesce(TaksaPoPrigovoru, SudskeTakse, 0)) as UkupnoDugovanje
+                                + SUM(Coalesce(TaksaPoPrigovoru, SudskeTakse, 0)) as UkupnoDugovanje,
+                                MIN(DugOd) as DugOd,
+                                MAX(DugDo) as DugDo
                             FROM Partije
+                            WHERE (@klijentID IS NULL OR @klijentID = 0 OR KlijentID = @klijentID)
                             GROUP BY DuznikID
                             ),
                             Filtered AS(
@@ -122,7 +133,9 @@ namespace PrinudnaNaplata.Repositories.Implementations
                                     (@Nekretnina IS NULL OR @Nekretnina = duznik.Nekretnina) AND
                                     (@Vozila IS NULL OR @Vozila = duznik.Vozila) AND
                                     (@Penzioner IS NULL OR @Penzioner = duznik.Penzioner) AND
-                                    (@UkupanDug IS NULL OR  dugovanja.UkupnoDugovanje >= @UkupanDug)
+                                    (@UkupanDug IS NULL OR  dugovanja.UkupnoDugovanje >= @UkupanDug) AND
+                                    (@KlijentID IS NULL OR @KlijentID = 0 OR partije.KlijentID = @KlijentID) AND
+                                    (@DuznikID IS NULL OR @DuznikID = 0 OR partije.DuznikID = @DuznikID)
                                 )
                                 SELECT 
                                     COUNT(*) OVER() as TotalCount,
@@ -193,7 +206,9 @@ namespace PrinudnaNaplata.Repositories.Implementations
                 Vozila = filter.Vozila,
                 Zaposlen = filter.Zaposlen,
                 Penzioner = filter.Penzioner,
-                UkupanDug = filter.UkupanDug
+                UkupanDug = filter.UkupanDug,
+                KlijentID = filter.KlijentID,
+                DuznikID = filter.DuznikID,
             });
 
             var items = result.ToList();
@@ -201,5 +216,18 @@ namespace PrinudnaNaplata.Repositories.Implementations
 
             return PagedResult<CaseListItemDto>.Create(items, totalCount, filter.PageNumber, filter.PageSize);
         }
+
+        public async Task<Partija?> UpdateAsync(Partija request)
+        {
+            var existing = await dbContext.Partije.FindAsync(request.PartijaID);
+            if (existing is null)
+                return null;
+
+            dbContext.Entry(existing).CurrentValues.SetValues(request);
+            await dbContext.SaveChangesAsync();
+
+            return existing;
+        }
+
     }
 }

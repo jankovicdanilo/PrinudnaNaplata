@@ -33,7 +33,6 @@ export default function DebtorsListPage() {
   const [page, setPage] = useState(1);
   const [items, setItems] = useState(null);
   const [totalCount, setTotalCount] = useState(0);
-  const [filtersVisible, setFiltersVisible] = useState(false);
 
   const load = useCallback(async (currentFilters, currentPage) => {
     const boolVal = (v) => (v === '' ? null : v === 'true');
@@ -105,7 +104,7 @@ export default function DebtorsListPage() {
       <TabBar active="duznici" />
 
       <div className="app-layout">
-        <aside className={`sidebar${!filtersVisible ? ' sidebar-mobile-hidden' : ''}`}>
+        <aside className="sidebar">
           <div className="sidebar-inner">
             <div className="filter-group">
               <label>Zaveden kod pov.</label>
@@ -202,9 +201,6 @@ export default function DebtorsListPage() {
         </aside>
 
         <main className="main-content">
-          <button className="sidebar-toggle-btn" onClick={() => setFiltersVisible((v) => !v)}>
-            <i className="bi bi-sliders"></i> {filtersVisible ? 'Sakrij filtere' : 'Filteri'}
-          </button>
           <div className="results-card">
             <div className="mb-3 flex items-center justify-between">
               <span className="small text-muted">{items ? `${totalCount} rezultata` : ''}</span>

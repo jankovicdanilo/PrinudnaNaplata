@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsTroskovnik" targetNamespace="http://tempuri.org/dsTroskovnik.xsd" xmlns:mstns="http://tempuri.org/dsTroskovnik.xsd" xmlns="http://tempuri.org/dsTroskovnik.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="partijeConnectionStringDuznici" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="partijeConnectionStringDuznici (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.partijeConnectionStringDuznici.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vwTroskovnikTableAdapter" GeneratorDataComponentClassName="vwTroskovnikTableAdapter" Name="vwTroskovnik" UserDataComponentName="vwTroskovnikTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="partijeConnectionStringDuznici (Web.config)" DbObjectName="prinudna_testdb.dbo.vwTroskovnik" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT PromjenaID, Datum, KontoBroj, OpisPromjene, Iznos, BrojPartije, Ime, Mjesto, JMBG, VrstaTroskovnika, PartijaID FROM dbo.vwTroskovnik</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="PromjenaID" DataSetColumn="PromjenaID" />
+              <Mapping SourceColumn="Datum" DataSetColumn="Datum" />
+              <Mapping SourceColumn="KontoBroj" DataSetColumn="KontoBroj" />
+              <Mapping SourceColumn="OpisPromjene" DataSetColumn="OpisPromjene" />
+              <Mapping SourceColumn="Iznos" DataSetColumn="Iznos" />
+              <Mapping SourceColumn="BrojPartije" DataSetColumn="BrojPartije" />
+              <Mapping SourceColumn="Ime" DataSetColumn="Ime" />
+              <Mapping SourceColumn="Mjesto" DataSetColumn="Mjesto" />
+              <Mapping SourceColumn="JMBG" DataSetColumn="JMBG" />
+              <Mapping SourceColumn="VrstaTroskovnika" DataSetColumn="VrstaTroskovnika" />
+              <Mapping SourceColumn="PartijaID" DataSetColumn="PartijaID" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsTroskovnik" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="dsTroskovnik" msprop:Generator_UserDSName="dsTroskovnik">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vwTroskovnik" msprop:Generator_TableClassName="vwTroskovnikDataTable" msprop:Generator_TableVarName="tablevwTroskovnik" msprop:Generator_TablePropName="vwTroskovnik" msprop:Generator_RowDeletingName="vwTroskovnikRowDeleting" msprop:Generator_UserTableName="vwTroskovnik" msprop:Generator_RowChangingName="vwTroskovnikRowChanging" msprop:Generator_RowEvHandlerName="vwTroskovnikRowChangeEventHandler" msprop:Generator_RowDeletedName="vwTroskovnikRowDeleted" msprop:Generator_RowEvArgName="vwTroskovnikRowChangeEvent" msprop:Generator_RowChangedName="vwTroskovnikRowChanged" msprop:Generator_RowClassName="vwTroskovnikRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PromjenaID" msprop:Generator_ColumnVarNameInTable="columnPromjenaID" msprop:Generator_ColumnPropNameInRow="PromjenaID" msprop:Generator_ColumnPropNameInTable="PromjenaIDColumn" msprop:Generator_UserColumnName="PromjenaID" type="xs:long" />
+              <xs:element name="Datum" msprop:Generator_ColumnVarNameInTable="columnDatum" msprop:Generator_ColumnPropNameInRow="Datum" msprop:Generator_ColumnPropNameInTable="DatumColumn" msprop:Generator_UserColumnName="Datum" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="KontoBroj" msprop:Generator_ColumnVarNameInTable="columnKontoBroj" msprop:Generator_ColumnPropNameInRow="KontoBroj" msprop:Generator_ColumnPropNameInTable="KontoBrojColumn" msprop:Generator_UserColumnName="KontoBroj" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="15" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="OpisPromjene" msprop:Generator_ColumnVarNameInTable="columnOpisPromjene" msprop:Generator_ColumnPropNameInRow="OpisPromjene" msprop:Generator_ColumnPropNameInTable="OpisPromjeneColumn" msprop:Generator_UserColumnName="OpisPromjene" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Iznos" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnIznos" msprop:Generator_ColumnPropNameInRow="Iznos" msprop:Generator_ColumnPropNameInTable="IznosColumn" msprop:Generator_UserColumnName="Iznos" type="xs:decimal" minOccurs="0" />
+              <xs:element name="BrojPartije" msprop:Generator_ColumnVarNameInTable="columnBrojPartije" msprop:Generator_ColumnPropNameInRow="BrojPartije" msprop:Generator_ColumnPropNameInTable="BrojPartijeColumn" msprop:Generator_UserColumnName="BrojPartije" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Ime" msprop:Generator_ColumnVarNameInTable="columnIme" msprop:Generator_ColumnPropNameInRow="Ime" msprop:Generator_ColumnPropNameInTable="ImeColumn" msprop:Generator_UserColumnName="Ime" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Mjesto" msprop:Generator_ColumnVarNameInTable="columnMjesto" msprop:Generator_ColumnPropNameInRow="Mjesto" msprop:Generator_ColumnPropNameInTable="MjestoColumn" msprop:Generator_UserColumnName="Mjesto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="JMBG" msprop:Generator_ColumnVarNameInTable="columnJMBG" msprop:Generator_ColumnPropNameInRow="JMBG" msprop:Generator_ColumnPropNameInTable="JMBGColumn" msprop:Generator_UserColumnName="JMBG" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="VrstaTroskovnika" msprop:Generator_ColumnVarNameInTable="columnVrstaTroskovnika" msprop:Generator_ColumnPropNameInRow="VrstaTroskovnika" msprop:Generator_ColumnPropNameInTable="VrstaTroskovnikaColumn" msprop:Generator_UserColumnName="VrstaTroskovnika" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PartijaID" msprop:Generator_ColumnVarNameInTable="columnPartijaID" msprop:Generator_ColumnPropNameInRow="PartijaID" msprop:Generator_ColumnPropNameInTable="PartijaIDColumn" msprop:Generator_UserColumnName="PartijaID" type="xs:long" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vwTroskovnik" />
+      <xs:field xpath="mstns:PromjenaID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

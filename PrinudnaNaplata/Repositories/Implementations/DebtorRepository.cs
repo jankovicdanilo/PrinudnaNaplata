@@ -19,6 +19,10 @@ namespace PrinudnaNaplata.Repositories.Implementations
             this.dbContext = dbContext;
             connectionString = configuration.GetConnectionString("DefaultConnection");
         }
+        public async Task<Duznik?> GetByIdAsync(int id)
+        {
+            return await dbContext.Duznici.FirstOrDefaultAsync(x => x.DuznikID == id);
+        }
 
         public async Task<PagedResult<DebtorListItemDto>> GetAllAsync(DebtorFilterDto filter)
         {
@@ -91,7 +95,7 @@ namespace PrinudnaNaplata.Repositories.Implementations
                             Mjesto,
                             UkupnoDugovanje
                         FROM Filtered
-                        ORDER BY DuznikID
+                        ORDER BY ZavedenKodPov
                         OFFSET @offset ROWS FETCH NEXT @pageSize ROWS ONLY;";
 
             var result = await connection.QueryAsync<DebtorListItemDto>(sql, new
@@ -121,5 +125,6 @@ namespace PrinudnaNaplata.Repositories.Implementations
 
             return PagedResult<DebtorListItemDto>.Create(items, totalCount, filter.PageNumber, filter.PageSize);
         }
+
     }
 }

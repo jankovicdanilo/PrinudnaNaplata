@@ -17,10 +17,49 @@ namespace PrinudnaNaplata.Controllers
             this.caseService = caseService;
         }
 
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
+        {
+            var result = await caseService.GetByIdAsync(id);
+
+            if (!result.Success)
+            {
+                return NotFound(new { result.Message, result.ErrorCode });
+            }
+
+            return Ok(result);
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetAllAsync([FromQuery] CaseFilterDto filter)
         {
             var result = await caseService.GetAllAsync(filter);
+
+            return Ok(result);
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateAsync([FromBody] CaseUpdateRequestDto request)
+        {
+            var result = await caseService.UpdateAsync(request);
+
+            if (!result.Success)
+            {
+                return BadRequest(new { result.Message, result.ErrorCode });
+            }
+
+            return Ok(result);
+        }
+
+        [HttpPatch]
+        public async Task<IActionResult> QuickUpdateAsync([FromBody] CaseQuickUpdateRequestDto request)
+        {
+            var result = await caseService.QuickUpdateAsync(request);
+
+            if (!result.Success)
+            {
+                return NotFound(new { result.Message, result.ErrorCode });
+            }
 
             return Ok(result);
         }
