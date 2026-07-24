@@ -53,6 +53,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 ["##spisak_firmi##"] = dto.SpisakFirmi,
                 ["##odlaganje_do##"] = dto.OdlaganjeDo,
                 ["##datum##"] = DateTime.Today.ToString("dd.MM.yyyy"),
+                ["##clanovi_domacinstva##"] = "",
             };
         }
     }

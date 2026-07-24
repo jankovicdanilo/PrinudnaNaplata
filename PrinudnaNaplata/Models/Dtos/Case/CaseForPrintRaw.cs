@@ -1,6 +1,6 @@
 ﻿namespace PrinudnaNaplata.Models.Dtos.Case
 {
-    internal class CaseForPrintRaw
+    public class CaseForPrintRaw
     {
         public long PartijaID { get; set; }
         public int DuznikID { get; set; }

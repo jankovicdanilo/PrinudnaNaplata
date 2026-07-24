@@ -25,6 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Assets\PrintTemplates\5\" />
     <Folder Include="Migrations\" />
   </ItemGroup>
 

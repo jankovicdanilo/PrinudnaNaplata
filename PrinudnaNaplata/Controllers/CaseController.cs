@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Models.Dtos.Debtor;
@@ -11,10 +12,12 @@ namespace PrinudnaNaplata.Controllers
     public class CaseController : ControllerBase
     {
         private readonly ICaseService caseService;
+        private readonly ICasePrintService casePrintService;
 
-        public CaseController(ICaseService caseService)
+        public CaseController(ICaseService caseService, ICasePrintService casePrintService)
         {
             this.caseService = caseService;
+            this.casePrintService = casePrintService;
         }
 
         [HttpGet("{id:int}")]
@@ -62,6 +65,21 @@ namespace PrinudnaNaplata.Controllers
             }
 
             return Ok(result);
+        }
+
+        [HttpGet("{id}/print")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Print(long id, [FromQuery] int clientId, [FromQuery] string template)
+        {
+            var result = await casePrintService.GeneratePrintDocument(id, clientId, template);
+            if (!result.Success)
+            {
+                return NotFound(new { result.Message, result.ErrorCode });
+            }
+
+            var (content, fileName) = result.Data;
+
+            return File(content, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", fileName);
         }
     }
 }

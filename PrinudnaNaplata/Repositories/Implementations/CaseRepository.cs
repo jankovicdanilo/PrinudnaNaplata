@@ -6,6 +6,7 @@ using PrinudnaNaplata.Domain;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
+using PrinudnaNaplata.Services.Printing;
 using System.Diagnostics;
 
 namespace PrinudnaNaplata.Repositories.Implementations
@@ -249,10 +250,10 @@ namespace PrinudnaNaplata.Repositories.Implementations
             return existing;
         }
 
-        public async Task<CaseForPrintDto> GetCaseForPrint(long id)
+        public async Task<CaseForPrintDto?> GetCaseForPrint(long id)
         {
             using var connection = new SqlConnection(connectionString);
-            var raw = await connection.QuerySingleOrDefaultAsync<CaseForPrintDto>(
+            var raw = await connection.QuerySingleOrDefaultAsync<CaseForPrintRaw>(
                 GetCaseForPrintSql, new { PartijaID = id });
 
             return raw is null ? null : CaseForPrintMapper.Map(raw);
