@@ -10,6 +10,8 @@ using PrinudnaNaplata.Services.Implementations;
 using PrinudnaNaplata.Services.Interfaces;
 using PrinudnaNaplata.Validators;
 using System.Text;
+using PrinudnaNaplata.Services.Printing.Implementations;
+using PrinudnaNaplata.Services.Printing.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 

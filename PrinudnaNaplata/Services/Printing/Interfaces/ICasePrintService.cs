@@ -1,6 +1,6 @@
 ﻿using PrinudnaNaplata.Results;
 
-namespace PrinudnaNaplata.Services.Interfaces
+namespace PrinudnaNaplata.Services.Printing.Interfaces
 {
     public interface ICasePrintService
     {

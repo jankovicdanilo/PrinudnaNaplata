@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Models.Dtos.Debtor;
 using PrinudnaNaplata.Services.Interfaces;
+using PrinudnaNaplata.Services.Printing.Interfaces;
 
 namespace PrinudnaNaplata.Controllers
 {

@@ -1,6 +1,6 @@
 ﻿using PrinudnaNaplata.Models.Dtos.Case;
 
-namespace PrinudnaNaplata.Services.Printing
+namespace PrinudnaNaplata.Services.Printing.Implementations
 {
     public class CaseForPrintMapper
     {

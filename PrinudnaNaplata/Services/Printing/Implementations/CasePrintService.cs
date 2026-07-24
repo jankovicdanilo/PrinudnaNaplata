@@ -1,9 +1,9 @@
 ﻿using PrinudnaNaplata.Repositories.Implementations;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
-using PrinudnaNaplata.Services.Interfaces;
+using PrinudnaNaplata.Services.Printing.Interfaces;
 
-namespace PrinudnaNaplata.Services.Implementations
+namespace PrinudnaNaplata.Services.Printing.Implementations
 {
     public class CasePrintService : ICasePrintService
     {

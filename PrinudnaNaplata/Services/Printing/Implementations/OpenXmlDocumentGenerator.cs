@@ -1,9 +1,9 @@
 ﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using PrinudnaNaplata.Services.Interfaces;
+using PrinudnaNaplata.Services.Printing.Interfaces;
 
-namespace PrinudnaNaplata.Services.Implementations
+namespace PrinudnaNaplata.Services.Printing.Implementations
 {
     public class OpenXmlDocumentGenerator : IDocumentGenerator
     {
