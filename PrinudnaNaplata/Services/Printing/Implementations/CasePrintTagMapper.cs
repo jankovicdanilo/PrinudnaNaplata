@@ -54,6 +54,7 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
                 ["##odlaganje_do##"] = dto.OdlaganjeDo,
                 ["##datum##"] = DateTime.Today.ToString("dd.MM.yyyy"),
                 ["##clanovi_domacinstva##"] = "",
+                ["##i_iv_br##"] = dto.I_Iv_br,
             };
         }
     }

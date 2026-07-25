@@ -70,7 +70,7 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
                 PozvatiSeNa = r.PozvatiSeNa ?? "",
                 SpisakFirmi = BuildSpisakFirmi(r),
                 OdlaganjeDo = FormatDate(r.OdlaganjeDo),
-                I_Iv_br = r.Pb ?? r.MalBroj ?? r.ResenjeBroj ?? r.IVb ?? "",
+                I_Iv_br = FirstNonEmpty(r.Pb, r.MalBroj, r.ResenjeBroj, r.IVb)
             };
         }
 
@@ -95,5 +95,8 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
 
             return $"{r.PreduzeceNaziv}, {r.PreduzeceAdresa}, {r.PreduzecePIB}";
         }
+
+        private static string FirstNonEmpty(params string?[] values) =>
+            (values.FirstOrDefault(v => !string.IsNullOrEmpty(v)) ?? "");
     }
 }

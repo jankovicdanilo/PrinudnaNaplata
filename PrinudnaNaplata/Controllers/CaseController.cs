@@ -14,11 +14,14 @@ namespace PrinudnaNaplata.Controllers
     {
         private readonly ICaseService caseService;
         private readonly ICasePrintService casePrintService;
+        private readonly IPrintTemplateProvider printTemplateProvider;
 
-        public CaseController(ICaseService caseService, ICasePrintService casePrintService)
+        public CaseController(ICaseService caseService, ICasePrintService casePrintService,
+            IPrintTemplateProvider printTemplateProvider)
         {
             this.caseService = caseService;
             this.casePrintService = casePrintService;
+            this.printTemplateProvider = printTemplateProvider;
         }
 
         [HttpGet("{id:int}")]
@@ -81,6 +84,14 @@ namespace PrinudnaNaplata.Controllers
             var (content, fileName) = result.Data;
 
             return File(content, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", fileName);
+        }
+
+        [HttpGet("{id}/print-templates")]
+        public async Task<IActionResult> GetPrintTemplates(long id, [FromQuery] int clientId)
+        {
+            var templates = printTemplateProvider.GetAvailableTemplates(clientId);
+
+            return Ok(new { data = templates });
         }
     }
 }

@@ -132,7 +132,7 @@ body.dark-body {
 }
 
 .tab-bar {
-     background: #81c0b3;
+    background: #81c0b3;
     border-bottom: 0.5px solid #6aab9e;
     display: flex;
     gap: 0;
@@ -140,7 +140,7 @@ body.dark-body {
 }
 
 .tab-link {
-     color: #ffffff;
+    color: #ffffff;
     text-decoration: none;
     padding: 0.75rem 1.25rem;
     font-size: 14px;
@@ -798,6 +798,62 @@ body.dark-body {
     border-radius: 6px;
     margin-bottom: 14px;
 }
+
+/* ─── Print bar ──────────────────────────────────────── */
+.print-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 0.5px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.print-bar .fl {
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+    width: auto;
+    text-align: left;
+    padding-right: 0;
+}
+
+.print-bar select {
+    flex: 1;
+    max-width: 320px;
+    height: 28px;
+    font-size: 12px;
+    padding: 0 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.print-bar select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.print-bar button {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 4px 12px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 12px;
+}
+
+.print-bar button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 .dk-info-bar.show { display: flex; }
 .dk-info-name {
     font-size: 13px;
@@ -883,4 +939,4 @@ body.dark-body {
 .adv-label  { font-size: 11px; margin-bottom: 5px; color: #adb5bd; display: block; }
 .adv-group  { margin-bottom: 12px; }
 .adv-title  { font-size: 11px; font-weight: 600; text-transform: uppercase;
-              letter-spacing: .05em; color: #6c757d; margin: 10px 0 6px; }
+    letter-spacing: .05em; color: #6c757d; margin: 10px 0 6px; }
