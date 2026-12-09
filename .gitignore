@@ -18,6 +18,8 @@ bld/
 *.userosscache
 *.sln.docstates
 *.userprefs
+
+logs/
  
 # NuGet
 *.nupkg
