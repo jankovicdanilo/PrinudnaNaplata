@@ -1,6 +1,4 @@
-﻿using AutoMapper;
-using MailKit.Net.Imap;
-using PrinudnaNaplata.Domain;
+﻿using PrinudnaNaplata.Mappings;
 using PrinudnaNaplata.Models.Dtos.Debtor;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
@@ -11,12 +9,12 @@ namespace PrinudnaNaplata.Services.Implementations
     public class DebtorService : IDebtorService
     {
         private readonly IDebtorRepository debtorRepository;
-        private readonly IMapper mapper;
+        private readonly DebtorMapper debtorMapper;
 
-        public DebtorService(IDebtorRepository debtorRepository, IMapper mapper)
+        public DebtorService(IDebtorRepository debtorRepository, DebtorMapper debtorMapper)
         {
             this.debtorRepository = debtorRepository;
-            this.mapper = mapper;
+            this.debtorMapper = debtorMapper;
         }
         public async Task<Result<DebtorResponseDto>> GetByIdAsync(int id)
         {
@@ -27,7 +25,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 return Result<DebtorResponseDto>.Fail($"Debtor with id {id} not found", "INVALID_ID");
             }
 
-            var result = mapper.Map<DebtorResponseDto>(debtorDomain);
+            var result = debtorMapper.ToResponseDto(debtorDomain);
 
             return Result<DebtorResponseDto>.Ok(result);
         }

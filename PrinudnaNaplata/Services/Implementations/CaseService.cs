@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using PrinudnaNaplata.Domain;
+﻿using PrinudnaNaplata.Mappings;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
@@ -11,12 +10,12 @@ namespace PrinudnaNaplata.Services.Implementations
     public class CaseService : ICaseService
     {
         private readonly ICaseRepository caseRepository;
-        private readonly IMapper mapper;
+        private readonly CaseMapper caseMapper;
 
-        public CaseService(ICaseRepository caseRepository, IMapper mapper)
+        public CaseService(ICaseRepository caseRepository, CaseMapper caseMapper)
         {
             this.caseRepository = caseRepository;
-            this.mapper = mapper;
+            this.caseMapper = caseMapper;
         }
 
         public async Task<Result<PagedResult<CaseListItemDto>>> GetAllAsync(CaseFilterDto filter)
@@ -35,7 +34,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 return Result<CaseResponseDto?>.Fail($"Case with id {id} doesn't exist", "INVALID_ID");
             }
 
-            var result = mapper.Map<CaseResponseDto>(caseDomain);
+            var result = caseMapper.ToResponseDto(caseDomain);
 
             if (!result.TrenutniDug.HasValue)
             {
@@ -70,7 +69,7 @@ namespace PrinudnaNaplata.Services.Implementations
 
         public async Task<Result<CaseUpdateResponseDto>> UpdateAsync(CaseUpdateRequestDto request)
         {
-            var caseDomain = mapper.Map<Partija>(request);
+            var caseDomain = caseMapper.ToDomain(request);
 
             var updated = await caseRepository.UpdateAsync(caseDomain);
             if(updated == null)
@@ -78,7 +77,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 return Result<CaseUpdateResponseDto>.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
             }
 
-            var result = mapper.Map<CaseUpdateResponseDto>(caseDomain);
+            var result = caseMapper.ToUpdateResponseDto(caseDomain);
 
             return Result<CaseUpdateResponseDto>.Ok(result);
         }
