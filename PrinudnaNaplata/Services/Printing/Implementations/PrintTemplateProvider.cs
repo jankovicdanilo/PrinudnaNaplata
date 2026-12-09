@@ -6,17 +6,20 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
     public class PrintTemplateProvider : IPrintTemplateProvider
     {
         private readonly string basePath;
+        private readonly ILogger<PrintTemplateProvider> logger;
 
-        public PrintTemplateProvider(IWebHostEnvironment env)
+        public PrintTemplateProvider(IWebHostEnvironment env, ILogger<PrintTemplateProvider> logger)
         {
             basePath = Path.Combine(env.ContentRootPath, "Assets", "PrintTemplates");
+            this.logger = logger;
         }
 
         public List<string?> GetAvailableTemplates(int clientId)
         {
             var dir = Path.Combine(basePath, clientId.ToString());
-            if(!Directory.Exists(dir))
+            if (!Directory.Exists(dir))
             {
+                logger.LogWarning("Template folder for client {ClientId} does not exist", clientId);
                 return new List<string?>();
             }
 
@@ -32,6 +35,7 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
 
             if (!File.Exists(fullPath))
             {
+                logger.LogWarning("Template {TemplateName} not found for client {ClientId}", safeName, clientId);
                 return Result<string>.Fail($"Template not found: {safeName}", "FILE_NOT_FOUND");
             }
 

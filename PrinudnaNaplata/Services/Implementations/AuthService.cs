@@ -22,53 +22,70 @@ namespace PrinudnaNaplata.Services.Implementations
         private readonly IConfiguration configuration;
         private readonly AuthMapper authMapper;
         private readonly RoleManager<IdentityRole> roleManager;
+        private readonly ILogger<AuthService> logger;
 
-        public AuthService(UserManager<IdentityUser> userManager, IConfiguration configuration, AuthMapper authMapper, RoleManager<IdentityRole> roleManager)
+        public AuthService(
+            UserManager<IdentityUser> userManager,
+            IConfiguration configuration,
+            AuthMapper authMapper,
+            RoleManager<IdentityRole> roleManager,
+            ILogger<AuthService> logger)
         {
             this.userManager = userManager;
             this.configuration = configuration;
             this.authMapper = authMapper;
             this.roleManager = roleManager;
+            this.logger = logger;
         }
 
-        public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)
+        private const string InvalidCredentials = "INVALID_CREDENTIALS";
+        private const string InvalidCredentialsMessage = "Pogrešno korisničko ime ili lozinka.";
+
+        public async Task<Result<LoginResponseDto>> LoginAsync(LoginRequestDto request)
         {
             //Step 1: Try new Identity system first
             var existingUser = await userManager.FindByNameAsync(request.Username);
 
-            if(existingUser != null)
+            if (existingUser != null)
             {
                 var passwordValid = await userManager.CheckPasswordAsync(existingUser, request.Password);
                 if (!passwordValid)
                 {
-                    return null;
+                    logger.LogWarning("Login failed for {Username}: wrong password", request.Username);
+                    return Fail();
                 }
 
-                return await BuildResponseAsync(existingUser, request.RememberMe);
+                logger.LogInformation("User {Username} logged in", request.Username);
+                return Result<LoginResponseDto>.Ok(await BuildResponseAsync(existingUser, request.RememberMe));
             }
 
             //Step 2: Check old aspnet_Membership
+            logger.LogDebug("User {Username} not found in Identity, checking legacy membership", request.Username);
+
             var legacyUser = await GetLegacyUserAsync(request.Username);
-            if(legacyUser == null)
+            if (legacyUser == null)
             {
-                return null;
+                logger.LogWarning("Login failed for {Username}: user not found", request.Username);
+                return Fail();
             }
 
             if (legacyUser.IsLockedOut)
             {
-                return null;
+                logger.LogWarning("Login failed for {Username}: legacy account locked out", request.Username);
+                return Fail();
             }
 
-            if(!legacyUser.IsApproved)
+            if (!legacyUser.IsApproved)
             {
-                return null;
+                logger.LogWarning("Login failed for {Username}: legacy account not approved", request.Username);
+                return Fail();
             }
 
             //Step 3: Validate password against old hash
-            var passwordMatches = ValidateLegacyPassword(request.Password, legacyUser);
-            if (!passwordMatches)
+            if (!ValidateLegacyPassword(request.Password, legacyUser))
             {
-                return null;
+                logger.LogWarning("Login failed for {Username}: wrong legacy password", request.Username);
+                return Fail();
             }
 
             //Step 4: Migrate user to new Identity
@@ -82,22 +99,27 @@ namespace PrinudnaNaplata.Services.Implementations
             var createResult = await userManager.CreateAsync(newUser, request.Password);
             if (!createResult.Succeeded)
             {
-                return null;
+                var errors = string.Join("; ", createResult.Errors.Select(e => e.Description));
+                logger.LogError("Migration of legacy user {Username} failed: {Errors}", request.Username, errors);
+                return Fail();
             }
 
             //Step 5: Migrate roles
             var legacyRoles = await GetLegacyRolesAsync(legacyUser.UserId);
-            foreach(var role in legacyRoles)
+            foreach (var role in legacyRoles)
             {
-                var roleExists = await userManager.IsInRoleAsync(newUser, role);
-                if (!roleExists)
+                if (!await userManager.IsInRoleAsync(newUser, role))
                 {
                     await userManager.AddToRoleAsync(newUser, role);
                 }
             }
 
-            return await BuildResponseAsync(newUser, request.RememberMe);
+            logger.LogInformation("Legacy user {Username} migrated to Identity with {RoleCount} role(s)", request.Username, legacyRoles.Count);
+            return Result<LoginResponseDto>.Ok(await BuildResponseAsync(newUser, request.RememberMe));
         }
+
+        private static Result<LoginResponseDto> Fail() =>
+            Result<LoginResponseDto>.Fail(InvalidCredentials, InvalidCredentialsMessage);
 
         public async Task<Result<ChangePasswordResponseDto>> ChangePasswordAsync(string userId, string currentPassword, string newPassword)
         {
@@ -105,6 +127,7 @@ namespace PrinudnaNaplata.Services.Implementations
 
             if (user == null)
             {
+                logger.LogWarning("Change password failed: user {UserId} not found", userId);
                 return Result<ChangePasswordResponseDto>.Fail("USER_NOT_FOUND", $"User with id {userId} not found");
             }
 
@@ -113,6 +136,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (!result.Succeeded)
             {
                 var errorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
+                logger.LogWarning("Change password failed for user {UserId}: {Errors}", userId, errorMessage);
                 return Result<ChangePasswordResponseDto>.Fail($"CHANGE_PASSWORD_FAILED", errorMessage);
             }
 
@@ -121,6 +145,7 @@ namespace PrinudnaNaplata.Services.Implementations
             var response = authMapper.ToChangePasswordResponse(user);
             response.Roles = (await userManager.GetRolesAsync(user)).ToList();
 
+            logger.LogInformation("Password changed for user {UserId}", userId);
             return Result<ChangePasswordResponseDto>.Ok(response);
         }
 
@@ -128,8 +153,9 @@ namespace PrinudnaNaplata.Services.Implementations
         {
             var user = await userManager.FindByIdAsync(userId);
 
-            if(user == null)
+            if (user == null)
             {
+                logger.LogWarning("Reset password failed: user {UserId} not found", userId);
                 return Result<ResetPasswordResponseDto>.Fail("USER_NOT_FOUND", $"User with id {userId} not found");
             }
 
@@ -140,6 +166,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (!result.Succeeded)
             {
                 var errorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
+                logger.LogWarning("Reset password failed for user {UserId}: {Errors}", userId, errorMessage);
                 return Result<ResetPasswordResponseDto>.Fail("RESET_PASSWORD_FAILED", errorMessage);
             }
 
@@ -148,6 +175,7 @@ namespace PrinudnaNaplata.Services.Implementations
             var response = authMapper.ToResetPasswordResponse(user);
             response.Roles = (await userManager.GetRolesAsync(user)).ToList();
 
+            logger.LogInformation("Password reset for user {UserId}", userId);
             return Result<ResetPasswordResponseDto>.Ok(response);
         }
 
@@ -155,8 +183,10 @@ namespace PrinudnaNaplata.Services.Implementations
         {
             var user = await userManager.FindByEmailAsync(email);
 
-            if(user == null )
+            if (user == null)
             {
+                // Email is intentionally not logged (personal data)
+                logger.LogWarning("Reset password with token failed: no user found for the given email");
                 return Result<string>.Fail("USER_NOT_FOUND", "Nevažeći zahtjev.");
             }
 
@@ -165,11 +195,13 @@ namespace PrinudnaNaplata.Services.Implementations
             if (!result.Succeeded)
             {
                 var errorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
+                logger.LogWarning("Reset password with token failed for user {UserId}: {Errors}", user.Id, errorMessage);
                 return Result<string>.Fail("RESET_PASSWORD_FAILED", errorMessage);
             }
 
             await userManager.UpdateSecurityStampAsync(user);
 
+            logger.LogInformation("Password reset with token completed for user {UserId}", user.Id);
             return Result<string>.Ok("Lozinka uspješno promijenjena.");
         }
 
@@ -203,7 +235,7 @@ namespace PrinudnaNaplata.Services.Implementations
                       FROM aspnet_Roles r
                       JOIN aspnet_UsersInRoles ur on ur.RoleId = r.RoleId
                       WHERE ur.UserId = @userId",
-                    new {userId}
+                    new { userId }
                 );
 
             return roles.ToList();
@@ -297,7 +329,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 new(ClaimTypes.Name, user.UserName!)
             };
 
-            claims.AddRange(roles.Select(role =>  new Claim(ClaimTypes.Role, role)));
+            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
 
             var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
             var credentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
