@@ -1,17 +1,18 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using PrinudnaNaplata.Data;
-using FluentValidation;
+using PrinudnaNaplata.Mappings;
 using PrinudnaNaplata.Repositories.Implementations;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Services.Implementations;
 using PrinudnaNaplata.Services.Interfaces;
-using PrinudnaNaplata.Validators;
-using System.Text;
 using PrinudnaNaplata.Services.Printing.Implementations;
 using PrinudnaNaplata.Services.Printing.Interfaces;
+using PrinudnaNaplata.Validators;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +32,10 @@ builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IPrintTemplateProvider, PrintTemplateProvider>();
 builder.Services.AddScoped<IDocumentGenerator, OpenXmlDocumentGenerator>();
 builder.Services.AddScoped<ICasePrintService, CasePrintService>();
-builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
+builder.Services.AddSingleton<AuthMapper>();
+builder.Services.AddSingleton<CaseMapper>();
+builder.Services.AddSingleton<ClientMapper>();
+builder.Services.AddSingleton<DebtorMapper>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<DebtorFilterValidator>();
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>

@@ -1,8 +1,8 @@
-﻿using AutoMapper;
-using Dapper;
+﻿using Dapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
+using PrinudnaNaplata.Mappings;
 using PrinudnaNaplata.Models.Dto.Auth;
 using PrinudnaNaplata.Models.Dtos.Auth;
 using PrinudnaNaplata.Models.Dtos.OldAspNet;
@@ -20,14 +20,14 @@ namespace PrinudnaNaplata.Services.Implementations
     {
         private readonly UserManager<IdentityUser> userManager;
         private readonly IConfiguration configuration;
-        private readonly IMapper mapper;
+        private readonly AuthMapper authMapper;
         private readonly RoleManager<IdentityRole> roleManager;
 
-        public AuthService(UserManager<IdentityUser> userManager, IConfiguration configuration, IMapper mapper, RoleManager<IdentityRole> roleManager)
+        public AuthService(UserManager<IdentityUser> userManager, IConfiguration configuration, AuthMapper authMapper, RoleManager<IdentityRole> roleManager)
         {
             this.userManager = userManager;
             this.configuration = configuration;
-            this.mapper = mapper;
+            this.authMapper = authMapper;
             this.roleManager = roleManager;
         }
 
@@ -118,7 +118,7 @@ namespace PrinudnaNaplata.Services.Implementations
 
             await userManager.UpdateSecurityStampAsync(user);
 
-            var response = mapper.Map<ChangePasswordResponseDto>(user);
+            var response = authMapper.ToChangePasswordResponse(user);
             response.Roles = (await userManager.GetRolesAsync(user)).ToList();
 
             return Result<ChangePasswordResponseDto>.Ok(response);
@@ -145,7 +145,7 @@ namespace PrinudnaNaplata.Services.Implementations
 
             await userManager.UpdateSecurityStampAsync(user);
 
-            var response = mapper.Map<ResetPasswordResponseDto>(user);
+            var response = authMapper.ToResetPasswordResponse(user);
             response.Roles = (await userManager.GetRolesAsync(user)).ToList();
 
             return Result<ResetPasswordResponseDto>.Ok(response);
