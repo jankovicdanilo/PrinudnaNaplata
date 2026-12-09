@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using PrinudnaNaplata.Models.Dto.Auth;
 using PrinudnaNaplata.Models.Dtos.Auth;
 using PrinudnaNaplata.Services.Interfaces;
+using PrinudnaNaplata.Results;
 
 namespace PrinudnaNaplata.Controllers
 {
@@ -16,13 +17,20 @@ namespace PrinudnaNaplata.Controllers
         private readonly UserManager<IdentityUser> userManager;
         private readonly IConfiguration configuration;
         private readonly IEmailService emailService;
+        private readonly ILogger<AuthController> logger;
 
-        public AuthController(IAuthService authService, UserManager<IdentityUser> userManager, IConfiguration configuration, IEmailService emailService)
+        public AuthController(
+            IAuthService authService,
+            UserManager<IdentityUser> userManager,
+            IConfiguration configuration,
+            IEmailService emailService,
+            ILogger<AuthController> logger)
         {
             this.authService = authService;
             this.userManager = userManager;
             this.configuration = configuration;
             this.emailService = emailService;
+            this.logger = logger;
         }
 
         [HttpPost("forgotPassword")]
@@ -32,7 +40,11 @@ namespace PrinudnaNaplata.Controllers
             var user = await userManager.FindByEmailAsync(dto.Email);
 
             if (user == null)
+            {
+                // Email is intentionally not logged (personal data)
+                logger.LogInformation("Forgot password requested for an email that has no account");
                 return Ok(new { message = "Ako email postoji, link za reset je poslan." });
+            }
 
             var token = await userManager.GeneratePasswordResetTokenAsync(user);
             var encodedToken = Uri.EscapeDataString(token);
@@ -42,10 +54,12 @@ namespace PrinudnaNaplata.Controllers
             try
             {
                 await emailService.SendAsync(dto.Email, "Resetovanje lozinke", $"<a href='{resetLink}'>Reset</a>");
+                logger.LogInformation("Password reset email sent to user {UserId}", user.Id);
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = ex.Message });
+                logger.LogError(ex, "Failed to send password reset email to user {UserId}", user.Id);
+                return StatusCode(500, new { message = "Slanje emaila nije uspjelo. Pokušajte ponovo kasnije." });
             }
 
             return Ok(new { message = "Ako email postoji, link za reset je poslan." });
@@ -53,7 +67,7 @@ namespace PrinudnaNaplata.Controllers
 
         [HttpPost("login")]
         [AllowAnonymous]
-        public async Task<IActionResult> Login([FromBody] LoginRequestDto request)
+        public async Task<IActionResult> LoginAsync([FromBody] LoginRequestDto request)
         {
             if (!ModelState.IsValid)
             {
@@ -62,12 +76,12 @@ namespace PrinudnaNaplata.Controllers
 
             var result = await authService.LoginAsync(request);
 
-            if(result == null)
+            if (!result.Success)
             {
-                return Unauthorized("Invalid username or password.");
+                return Unauthorized(result.Message);
             }
 
-            return Ok(result);
+            return Ok(result.Data);
         }
 
         [HttpPut("changePassword")]
@@ -75,11 +89,17 @@ namespace PrinudnaNaplata.Controllers
         {
             var userId = userManager.GetUserId(User);
 
+            if (userId == null)
+            {
+                logger.LogWarning("Change password called without a user id in the token");
+                return Unauthorized();
+            }
+
             var result = await authService.ChangePasswordAsync(userId, request.CurrentPassword, request.NewPassword);
 
             if (!result.Success)
             {
-                return BadRequest(new {result.Message, result.Errors});
+                return BadRequest(new { result.Message, result.Errors });
             }
 
             return Ok(result);

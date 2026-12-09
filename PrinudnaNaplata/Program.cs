@@ -12,9 +12,15 @@ using PrinudnaNaplata.Services.Interfaces;
 using PrinudnaNaplata.Services.Printing.Implementations;
 using PrinudnaNaplata.Services.Printing.Interfaces;
 using PrinudnaNaplata.Validators;
+using Serilog;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, config) => config
+    .ReadFrom.Configuration(context.Configuration)
+    .WriteTo.Console()
+    .WriteTo.File("logs/prinudnanaplata-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 30));
 
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options =>

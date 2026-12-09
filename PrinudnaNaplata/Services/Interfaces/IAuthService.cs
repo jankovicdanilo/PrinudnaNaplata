@@ -6,7 +6,7 @@ namespace PrinudnaNaplata.Services.Interfaces
 {
     public interface IAuthService
     {
-        Task<LoginResponseDto> LoginAsync(LoginRequestDto request);
+        Task<Result<LoginResponseDto>> LoginAsync(LoginRequestDto request);
 
         Task<Result<ChangePasswordResponseDto>> ChangePasswordAsync(string userId, string currentPassword, string newPassword);
 

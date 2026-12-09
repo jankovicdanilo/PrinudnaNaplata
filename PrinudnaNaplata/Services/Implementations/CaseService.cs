@@ -11,15 +11,19 @@ namespace PrinudnaNaplata.Services.Implementations
     {
         private readonly ICaseRepository caseRepository;
         private readonly CaseMapper caseMapper;
+        private readonly ILogger<CaseService> logger;
 
-        public CaseService(ICaseRepository caseRepository, CaseMapper caseMapper)
+        public CaseService(ICaseRepository caseRepository, CaseMapper caseMapper, ILogger<CaseService> logger)
         {
             this.caseRepository = caseRepository;
             this.caseMapper = caseMapper;
+            this.logger = logger;
         }
 
         public async Task<Result<PagedResult<CaseListItemDto>>> GetAllAsync(CaseFilterDto filter)
         {
+            logger.LogDebug("Loading case list");
+
             var pagedResult = await caseRepository.GetAllAsync(filter);
 
             return Result<PagedResult<CaseListItemDto>>.Ok(pagedResult);
@@ -27,10 +31,13 @@ namespace PrinudnaNaplata.Services.Implementations
 
         public async Task<Result<CaseResponseDto?>> GetByIdAsync(int id)
         {
+            logger.LogDebug("Loading case {CaseId}", id);
+
             var caseDomain = await caseRepository.GetByIdAsync(id);
 
-            if(caseDomain == null)
+            if (caseDomain == null)
             {
+                logger.LogWarning("Case {CaseId} not found", id);
                 return Result<CaseResponseDto?>.Fail($"Case with id {id} doesn't exist", "INVALID_ID");
             }
 
@@ -38,6 +45,8 @@ namespace PrinudnaNaplata.Services.Implementations
 
             if (!result.TrenutniDug.HasValue)
             {
+                logger.LogDebug("Case {CaseId} has no stored total debt, calculating it", id);
+
                 result.TrenutniDug =
                     (result.IznosPoPrigovoru ?? result.IznosDuga ?? 0) +
                     (result.ATPoPrigovoru ?? result.AdvTarifa ?? 0) +
@@ -51,8 +60,9 @@ namespace PrinudnaNaplata.Services.Implementations
         {
             var caseDomain = await caseRepository.GetByIdAsync(request.PartijaID);
 
-            if(caseDomain == null)
+            if (caseDomain == null)
             {
+                logger.LogWarning("Quick update failed: case {CaseId} not found", request.PartijaID);
                 return Result.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
             }
 
@@ -64,6 +74,7 @@ namespace PrinudnaNaplata.Services.Implementations
 
             await caseRepository.UpdateAsync(caseDomain);
 
+            logger.LogInformation("Case {CaseId} quick-updated", request.PartijaID);
             return Result.Ok();
         }
 
@@ -72,13 +83,15 @@ namespace PrinudnaNaplata.Services.Implementations
             var caseDomain = caseMapper.ToDomain(request);
 
             var updated = await caseRepository.UpdateAsync(caseDomain);
-            if(updated == null)
+            if (updated == null)
             {
+                logger.LogWarning("Update failed: case {CaseId} not found", request.PartijaID);
                 return Result<CaseUpdateResponseDto>.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
             }
 
             var result = caseMapper.ToUpdateResponseDto(caseDomain);
 
+            logger.LogInformation("Case {CaseId} updated", request.PartijaID);
             return Result<CaseUpdateResponseDto>.Ok(result);
         }
     }
