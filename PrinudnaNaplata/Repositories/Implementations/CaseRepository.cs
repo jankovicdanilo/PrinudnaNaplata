@@ -6,6 +6,7 @@ using PrinudnaNaplata.Domain;
 using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
+using PrinudnaNaplata.Services.Printing.Implementations;
 using System.Diagnostics;
 
 namespace PrinudnaNaplata.Repositories.Implementations
@@ -14,6 +15,26 @@ namespace PrinudnaNaplata.Repositories.Implementations
     {
         private readonly string? connectionString;
         private readonly AppDbContext dbContext;
+        private const string GetCaseForPrintSql = @"
+        SELECT 
+            p.PartijaID, p.DuznikID, p.BrojPartije, p.ResenjeBroj,
+            p.DugOd, p.DugDo, p.IznosDuga, p.AdvTarifa, p.SudskeTakse,
+            p.TrenutniDug, p.PlatioIznos, p.IznosPoPrigovoru, p.ATPoPrigovoru,
+            p.TaksaPoPrigovoru, p.PredatoDana, p.DonetoDana, p.PrimioDana,
+            p.OdlaganjeDo, p.Napomena, p.SpojenUIBroj, p.IVb, p.Pb, p.MalBroj,
+            d.Ime, d.JMBG, d.RegBr, d.Adresa, d.Prebivaliste, d.Mjesto,
+            d.ZavedenKodPov, d.LicniBroj, d.Nekretnina, d.Vozila, d.BrojeviRacuna,
+            d.PreduzeceID,
+            k.Naziv AS KlijentNaziv, k.Racun, k.Dokaz, k.PozvatiSeNa,
+            k.PDVStopa, k.DodajPDVNaAdvTarifu,
+            s.Naziv AS SudNaziv,
+            pr.Naziv AS PreduzeceNaziv, pr.Adresa AS PreduzeceAdresa, pr.PIB AS PreduzecePIB
+        FROM Partije p
+        INNER JOIN Duznici d ON p.DuznikID = d.DuznikID
+        INNER JOIN Klijenti k ON p.KlijentID = k.KlijentID
+        LEFT JOIN Sudovi s ON p.SudID = s.SudID
+        LEFT JOIN Preduzeca pr ON d.PreduzeceID = pr.PreduzeceID
+        WHERE p.PartijaID = @PartijaID";
 
         public CaseRepository(IConfiguration configuration, AppDbContext dbContext)
         {
@@ -229,5 +250,13 @@ namespace PrinudnaNaplata.Repositories.Implementations
             return existing;
         }
 
+        public async Task<CaseForPrintDto?> GetCaseForPrint(long id)
+        {
+            using var connection = new SqlConnection(connectionString);
+            var raw = await connection.QuerySingleOrDefaultAsync<CaseForPrintRaw>(
+                GetCaseForPrintSql, new { PartijaID = id });
+
+            return raw is null ? null : CaseForPrintMapper.Map(raw);
+        }
     }
 }

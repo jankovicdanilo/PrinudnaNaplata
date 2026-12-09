@@ -10,6 +10,8 @@ using PrinudnaNaplata.Services.Implementations;
 using PrinudnaNaplata.Services.Interfaces;
 using PrinudnaNaplata.Validators;
 using System.Text;
+using PrinudnaNaplata.Services.Printing.Implementations;
+using PrinudnaNaplata.Services.Printing.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +28,9 @@ builder.Services.AddScoped<ICourtService, CourtService>();
 builder.Services.AddScoped<IClientRepository, ClientRepository>();
 builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IPrintTemplateProvider, PrintTemplateProvider>();
+builder.Services.AddScoped<IDocumentGenerator, OpenXmlDocumentGenerator>();
+builder.Services.AddScoped<ICasePrintService, CasePrintService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
 
 builder.Services.AddValidatorsFromAssemblyContaining<DebtorFilterValidator>();
@@ -109,7 +114,8 @@ builder.Services.AddCors(options =>
         )
         .AllowAnyHeader()
         .AllowAnyMethod()
-        .AllowCredentials();
+        .AllowCredentials()
+        .WithExposedHeaders("Content-Disposition");
     });
 });
 

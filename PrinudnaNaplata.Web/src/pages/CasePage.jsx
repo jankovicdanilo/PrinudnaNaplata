@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { API_URL, apiFetch } from '../api/client';
+import {API_URL, apiFetch, getToken} from '../api/client';
 import { useBodyClass } from '../hooks/useBodyClass';
 import { useToast } from '../hooks/useToast';
 import Navbar from '../components/Navbar';
@@ -156,6 +156,9 @@ export default function CasePage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('osnovni');
   const [toast, showToast] = useToast();
+  const [templates, setTemplates] = useState([]);
+  const [selectedTemplate, setSelectedTemplate] = useState('');
+  const [printing, setPrinting] = useState(false);
 
   useEffect(() => {
     apiFetch(`${API_URL}/court`).then((data) => {
@@ -185,6 +188,20 @@ export default function CasePage() {
       cancelled = true;
     };
   }, [id, navigate]);
+
+    // --- load available print templates once we know the client ---
+    useEffect(() => {
+        if(!caseMeta.klijentID) return;
+        apiFetch(`${API_URL}/case/${id}/print-templates?clientId=${caseMeta.klijentID}`).then(data =>{
+                if(data){
+                    setTemplates(data);
+                    if(data.length > 0){
+                        setSelectedTemplate(data[0]);
+                    }
+                }
+            }
+        )
+    }, [caseMeta.klijentID, id]);
 
   if (!id) return <Navigate to="/partije" replace />;
 
@@ -267,6 +284,52 @@ export default function CasePage() {
     }
   }
 
+  async function handlePrint() {
+  if(!selectedTemplate) return;
+    setPrinting(true);
+    try{
+        const response = await fetch(
+            `${API_URL}/case/${id}/print?clientId=${caseMeta.klijentID}&template=${encodeURIComponent(selectedTemplate)}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${getToken()}`,
+                },
+                credentials: 'include',
+            }
+        );
+        if(!response.ok) {
+            showToast('error');
+            return;
+        }
+
+        const blob = await response.blob();
+
+        // Try to pull the real filename the backend generated
+        // (Content-Disposition: attachment; filename="...")
+        const disposition = response.headers.get('Content-Disposition');
+        let fileName = selectedTemplate;
+        if(disposition){
+            const match = disposition.match(/filename="?([^"]+)"?/);
+            if(match){
+                fileName = match[1];
+            }
+        }
+
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(url);
+    } catch{
+        showToast('error');
+    } finally{
+        setPrinting(false);
+    }
+}
+
   const headerTitle = formData ? (formData.brojPartije ? `Partija ${formData.brojPartije}` : 'Partija') : 'Partija';
   const headerSubtitle = originalCase?.duznikIme ?? '';
 
@@ -306,6 +369,22 @@ export default function CasePage() {
                 <p className="partija-subtitle">{formData ? headerSubtitle : 'Učitavanje...'}</p>
               </div>
             </div>
+
+              {templates.length > 0 && (
+                  <div className="print-bar">
+                      <span className="fl">Štampaj templejt:</span>
+                      <select value={selectedTemplate} onChange={(e) => setSelectedTemplate(e.target.value)}>
+                          {templates.map((t) => (
+                              <option key={t} value={t}>
+                                  {t}
+                              </option>
+                          ))}
+                      </select>
+                      <button className="btn btn-outline-secondary" onClick={handlePrint} disabled={printing}>
+                          <i className="bi bi-printer"></i> {printing ? 'Štampanje...' : 'Štampaj'}
+                      </button>
+                  </div>
+              )}
 
             {duznik && (
               <div className="dk-info-bar show">
