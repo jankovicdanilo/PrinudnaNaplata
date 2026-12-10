@@ -1,11 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PrinudnaNaplata.Models.Dto.Auth;
 using PrinudnaNaplata.Models.Dtos.Auth;
 using PrinudnaNaplata.Services.Interfaces;
-using PrinudnaNaplata.Results;
 
 namespace PrinudnaNaplata.Controllers
 {

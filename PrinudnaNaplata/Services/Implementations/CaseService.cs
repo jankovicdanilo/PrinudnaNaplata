@@ -3,7 +3,6 @@ using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
 using PrinudnaNaplata.Services.Interfaces;
-using static Dapper.SqlMapper;
 
 namespace PrinudnaNaplata.Services.Implementations
 {
