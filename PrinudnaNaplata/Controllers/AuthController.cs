@@ -106,7 +106,7 @@ namespace PrinudnaNaplata.Controllers
         }
 
         [HttpPut("resetPassword")]
-        //[Authorize(Roles = "Administratori")]
+        [Authorize(Roles = "Administratori")]
         public async Task<IActionResult> ResetPasswordAsync([FromBody] ResetPasswordRequestDto request)
         {
             var result = await authService.ResetPasswordAsync(request.Id, request.NewPassword);
@@ -120,6 +120,7 @@ namespace PrinudnaNaplata.Controllers
         }
 
         [HttpPut("resetPasswordWithToken")]
+        [AllowAnonymous]
         public async Task<IActionResult> ResetPasswordWithTokenAsync([FromBody] ResetPasswordWithTokenDto request)
         {
             var result = await authService.ResetPasswordWithTokenAsync(request.Email, request.Token, request.NewPassword);

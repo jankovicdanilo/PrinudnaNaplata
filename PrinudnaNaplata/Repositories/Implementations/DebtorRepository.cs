@@ -95,7 +95,7 @@ namespace PrinudnaNaplata.Repositories.Implementations
                             Mjesto,
                             UkupnoDugovanje
                         FROM Filtered
-                        ORDER BY ZavedenKodPov
+                        ORDER BY ZavedenKodPov, DuznikID
                         OFFSET @offset ROWS FETCH NEXT @pageSize ROWS ONLY;";
 
             var result = await connection.QueryAsync<DebtorListItemDto>(sql, new

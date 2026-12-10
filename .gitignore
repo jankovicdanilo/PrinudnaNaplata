@@ -20,6 +20,7 @@ bld/
 *.userprefs
 
 logs/
+*.bak
  
 # NuGet
 *.nupkg

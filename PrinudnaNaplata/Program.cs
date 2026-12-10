@@ -1,5 +1,6 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -42,6 +43,9 @@ builder.Services.AddSingleton<AuthMapper>();
 builder.Services.AddSingleton<CaseMapper>();
 builder.Services.AddSingleton<ClientMapper>();
 builder.Services.AddSingleton<DebtorMapper>();
+
+builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
 builder.Services.AddValidatorsFromAssemblyContaining<DebtorFilterValidator>();
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
@@ -172,3 +176,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
