@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { API_URL } from '../api/client';
+import { API_URL, setSession } from '../api/client';
 import { useBodyClass } from '../hooks/useBodyClass';
 
 export default function LoginPage() {
@@ -14,6 +14,10 @@ export default function LoginPage() {
 
   async function handleLogin() {
     setError('');
+    if (!API_URL) {
+      setError('Greška pri povezivanju sa serverom');
+      return;
+    }
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
@@ -23,14 +27,13 @@ export default function LoginPage() {
 
       if (response.ok) {
         const data = await response.json();
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('username', data.username);
+        setSession(data.token, data.username, rememberMe);
         navigate('/duznici');
       } else {
         setError('Pogrešno korisničko ime ili lozinka');
       }
     } catch {
-      setError('Greska pri povezivanju sa servereom');
+      setError('Greška pri povezivanju sa serverom');
     }
   }
 
