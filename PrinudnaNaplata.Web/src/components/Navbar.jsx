@@ -1,15 +1,15 @@
 import { Link, useNavigate } from 'react-router-dom';
 import Dropdown from './Dropdown';
 import { useKlijent } from '../hooks/useKlijent';
+import { clearSession, getUsername } from '../api/client';
 
 export default function Navbar({ onKlijentChange }) {
   const navigate = useNavigate();
   const { klijenti, selected, setSelected } = useKlijent(onKlijentChange);
-  const username = localStorage.getItem('username') ?? '';
+  const username = getUsername() ?? '';
 
   function logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('username');
+    clearSession();
     localStorage.removeItem('selectedKlijent');
     navigate('/');
   }
