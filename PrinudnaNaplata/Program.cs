@@ -15,7 +15,7 @@ using PrinudnaNaplata.Services.Printing.Interfaces;
 using PrinudnaNaplata.Validators;
 using Serilog;
 using System.Text;
-
+Console.WriteLine("/");
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog((context, config) => config
