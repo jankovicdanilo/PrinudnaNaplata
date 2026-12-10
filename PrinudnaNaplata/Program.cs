@@ -1,9 +1,11 @@
-using FluentValidation;
+﻿using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using PrinudnaNaplata.Data;
 using PrinudnaNaplata.Mappings;
 using PrinudnaNaplata.Repositories.Implementations;
@@ -15,40 +17,46 @@ using PrinudnaNaplata.Services.Printing.Interfaces;
 using PrinudnaNaplata.Validators;
 using Serilog;
 using System.Text;
-Console.WriteLine("/");
-var builder = WebApplication.CreateBuilder(args);
 
+var builder = WebApplication.CreateBuilder(args);
+var services = builder.Services;
+var configuration = builder.Configuration;
+
+// ── Logging ───────────────────────────────────────────────────────────────
 builder.Host.UseSerilog((context, config) => config
     .ReadFrom.Configuration(context.Configuration)
     .WriteTo.Console()
     .WriteTo.File("logs/prinudnanaplata-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 30));
 
-// Add services to the container.
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IDebtorRepository, DebtorRepository>();
-builder.Services.AddScoped<IDebtorService, DebtorService>();
-builder.Services.AddScoped<ICaseRepository, CaseRepository>();
-builder.Services.AddScoped<ICaseService, CaseService>();
-builder.Services.AddScoped<ICourtRepository, CourtRepository>();
-builder.Services.AddScoped<ICourtService, CourtService>();
-builder.Services.AddScoped<IClientRepository, ClientRepository>();
-builder.Services.AddScoped<IClientService, ClientService>();
-builder.Services.AddScoped<IEmailService, EmailService>();
-builder.Services.AddScoped<IPrintTemplateProvider, PrintTemplateProvider>();
-builder.Services.AddScoped<IDocumentGenerator, OpenXmlDocumentGenerator>();
-builder.Services.AddScoped<ICasePrintService, CasePrintService>();
-builder.Services.AddSingleton<AuthMapper>();
-builder.Services.AddSingleton<CaseMapper>();
-builder.Services.AddSingleton<ClientMapper>();
-builder.Services.AddSingleton<DebtorMapper>();
+// ── Database ──────────────────────────────────────────────────────────────
+services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddAuthorizationBuilder()
-    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+// ── Application services ──────────────────────────────────────────────────
+services.AddScoped<IAuthService, AuthService>();
+services.AddScoped<IDebtorRepository, DebtorRepository>();
+services.AddScoped<IDebtorService, DebtorService>();
+services.AddScoped<ICaseRepository, CaseRepository>();
+services.AddScoped<ICaseService, CaseService>();
+services.AddScoped<ICourtRepository, CourtRepository>();
+services.AddScoped<ICourtService, CourtService>();
+services.AddScoped<IClientRepository, ClientRepository>();
+services.AddScoped<IClientService, ClientService>();
+services.AddScoped<IEmailService, EmailService>();
 
-builder.Services.AddValidatorsFromAssemblyContaining<DebtorFilterValidator>();
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+services.AddScoped<IPrintTemplateProvider, PrintTemplateProvider>();
+services.AddScoped<IDocumentGenerator, OpenXmlDocumentGenerator>();
+services.AddScoped<ICasePrintService, CasePrintService>();
+
+services.AddSingleton<AuthMapper>();
+services.AddSingleton<CaseMapper>();
+services.AddSingleton<ClientMapper>();
+services.AddSingleton<DebtorMapper>();
+
+services.AddValidatorsFromAssemblyContaining<DebtorFilterValidator>();
+
+// ── Identity and authorization ────────────────────────────────────────────
+services.AddIdentity<IdentityUser, IdentityRole>(options =>
 {
     options.Password.RequireDigit = false;
     options.Password.RequiredLength = 6;
@@ -59,8 +67,16 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
-var jwtKey = builder.Configuration["Jwt:Key"];
-builder.Services.AddAuthentication(options =>
+// Every endpoint requires a logged-in user unless it is marked [AllowAnonymous]
+services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+// ── JWT authentication ────────────────────────────────────────────────────
+// Fail at startup with a clear message instead of a null reference later
+var jwtKey = configuration["Jwt:Key"]
+    ?? throw new InvalidOperationException("Configuration value 'Jwt:Key' is not set.");
+
+services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -73,100 +89,98 @@ builder.Services.AddAuthentication(options =>
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudience = builder.Configuration["Jwt:Audience"],
+            ValidIssuer = configuration["Jwt:Issuer"],
+            ValidAudience = configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
         };
     });
 
-
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
+// ── Controllers and Swagger ───────────────────────────────────────────────
+services.AddControllers();
+services.AddEndpointsApiExplorer();
+services.AddSwaggerGen(options =>
 {
-    // Define Bearer token security scheme
-    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
-        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Type = SecuritySchemeType.Http,
         Scheme = "Bearer",
         BearerFormat = "JWT",
-        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        In = ParameterLocation.Header,
         Description = "Enter your JWT token here"
     });
 
     // Apply the security scheme globally to all endpoints
-    options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
-            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+            new OpenApiSecurityScheme
             {
-                Reference = new Microsoft.OpenApi.Models.OpenApiReference
-                {
-                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
+                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
             },
             Array.Empty<string>()
         }
     });
 });
 
-builder.Services.AddCors(options =>
+// ── CORS ──────────────────────────────────────────────────────────────────
+services.AddCors(options =>
 {
-    options.AddPolicy("AllowFrontend", policy =>
-    {
-        policy.WithOrigins
-        (
+    options.AddPolicy("AllowFrontend", policy => policy
+        .WithOrigins(
             "http://127.0.0.1:5500",
             "http://localhost:5500",
             "http://127.0.0.1:5501",
             "http://localhost:5501",
             "http://localhost:5174",
-            "http://localhost:5173"
-        )
+            "http://localhost:5173")
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials()
-        .WithExposedHeaders("Content-Disposition");
-    });
+        .WithExposedHeaders("Content-Disposition"));
 });
 
 var app = builder.Build();
 
+// ── Seed roles ────────────────────────────────────────────────────────────
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("RoleSeeder");
 
     string[] roles = ["Administratori", "Korisnici"];
 
     foreach (var role in roles)
     {
         if (!await roleManager.RoleExistsAsync(role))
+        {
             await roleManager.CreateAsync(new IdentityRole(role));
+            logger.LogInformation("Role {Role} created", role);
+        }
     }
 }
 
-// Configure the HTTP request pipeline.
+// ── HTTP pipeline ─────────────────────────────────────────────────────────
+// First, so it also catches errors from everything below
+app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
+{
+    var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+    var logger = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("GlobalExceptionHandler");
+
+    // The client only gets a generic message; the details stay in the log
+    logger.LogError(exception, "Unhandled exception on {Method} {Path}",
+        context.Request.Method, context.Request.Path);
+
+    context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+    context.Response.ContentType = "application/json";
+    await context.Response.WriteAsJsonAsync(new { message = "Internal server error" });
+}));
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-app.UseExceptionHandler(appError =>
-{
-    appError.Run(async context =>
-    {
-        context.Response.StatusCode = 500;
-        context.Response.ContentType = "application/json";
-        await context.Response.WriteAsJsonAsync(new
-        {
-            message = "Internal server error"
-        });
-    });
-});
 
 app.UseCors("AllowFrontend");
 app.UseHttpsRedirection();

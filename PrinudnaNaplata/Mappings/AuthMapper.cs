@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using PrinudnaNaplata.Models.Dto.Auth;
 using PrinudnaNaplata.Models.Dtos.Auth;
 using Riok.Mapperly.Abstractions;
 

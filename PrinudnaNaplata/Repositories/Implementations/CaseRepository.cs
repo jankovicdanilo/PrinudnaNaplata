@@ -7,7 +7,6 @@ using PrinudnaNaplata.Models.Dtos.Case;
 using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
 using PrinudnaNaplata.Services.Printing.Implementations;
-using System.Diagnostics;
 
 namespace PrinudnaNaplata.Repositories.Implementations
 {

@@ -1,5 +1,4 @@
-﻿using PrinudnaNaplata.Repositories.Implementations;
-using PrinudnaNaplata.Repositories.Interfaces;
+﻿using PrinudnaNaplata.Repositories.Interfaces;
 using PrinudnaNaplata.Results;
 using PrinudnaNaplata.Services.Printing.Interfaces;
 

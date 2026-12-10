@@ -119,7 +119,7 @@ namespace PrinudnaNaplata.Services.Implementations
         }
 
         private static Result<LoginResponseDto> Fail() =>
-            Result<LoginResponseDto>.Fail(InvalidCredentials, InvalidCredentialsMessage);
+            Result<LoginResponseDto>.Fail(InvalidCredentialsMessage, InvalidCredentials);
 
         public async Task<Result<ChangePasswordResponseDto>> ChangePasswordAsync(string userId, string currentPassword, string newPassword)
         {
@@ -128,7 +128,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (user == null)
             {
                 logger.LogWarning("Change password failed: user {UserId} not found", userId);
-                return Result<ChangePasswordResponseDto>.Fail("USER_NOT_FOUND", $"User with id {userId} not found");
+                return Result<ChangePasswordResponseDto>.Fail($"User with id {userId} not found", "USER_NOT_FOUND");
             }
 
             var result = await userManager.ChangePasswordAsync(user, currentPassword, newPassword);
@@ -137,7 +137,7 @@ namespace PrinudnaNaplata.Services.Implementations
             {
                 var errorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
                 logger.LogWarning("Change password failed for user {UserId}: {Errors}", userId, errorMessage);
-                return Result<ChangePasswordResponseDto>.Fail($"CHANGE_PASSWORD_FAILED", errorMessage);
+                return Result<ChangePasswordResponseDto>.Fail(errorMessage, "CHANGE_PASSWORD_FAILED");
             }
 
             await userManager.UpdateSecurityStampAsync(user);
@@ -156,7 +156,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (user == null)
             {
                 logger.LogWarning("Reset password failed: user {UserId} not found", userId);
-                return Result<ResetPasswordResponseDto>.Fail("USER_NOT_FOUND", $"User with id {userId} not found");
+                return Result<ResetPasswordResponseDto>.Fail($"User with id {userId} not found", "USER_NOT_FOUND");
             }
 
             var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
@@ -167,7 +167,7 @@ namespace PrinudnaNaplata.Services.Implementations
             {
                 var errorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
                 logger.LogWarning("Reset password failed for user {UserId}: {Errors}", userId, errorMessage);
-                return Result<ResetPasswordResponseDto>.Fail("RESET_PASSWORD_FAILED", errorMessage);
+                return Result<ResetPasswordResponseDto>.Fail(errorMessage, "RESET_PASSWORD_FAILED");
             }
 
             await userManager.UpdateSecurityStampAsync(user);
@@ -187,7 +187,7 @@ namespace PrinudnaNaplata.Services.Implementations
             {
                 // Email is intentionally not logged (personal data)
                 logger.LogWarning("Reset password with token failed: no user found for the given email");
-                return Result<string>.Fail("USER_NOT_FOUND", "Nevažeći zahtjev.");
+                return Result<string>.Fail("Nevažeći zahtjev.", "USER_NOT_FOUND");
             }
 
             var result = await userManager.ResetPasswordAsync(user, token, newPassword);
@@ -196,7 +196,7 @@ namespace PrinudnaNaplata.Services.Implementations
             {
                 var errorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
                 logger.LogWarning("Reset password with token failed for user {UserId}: {Errors}", user.Id, errorMessage);
-                return Result<string>.Fail("RESET_PASSWORD_FAILED", errorMessage);
+                return Result<string>.Fail(errorMessage, "RESET_PASSWORD_FAILED");
             }
 
             await userManager.UpdateSecurityStampAsync(user);

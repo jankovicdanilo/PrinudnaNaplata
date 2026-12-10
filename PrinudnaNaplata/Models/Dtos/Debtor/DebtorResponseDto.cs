@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace PrinudnaNaplata.Models.Dtos.Debtor
+﻿namespace PrinudnaNaplata.Models.Dtos.Debtor
 {
     public class DebtorResponseDto
     {

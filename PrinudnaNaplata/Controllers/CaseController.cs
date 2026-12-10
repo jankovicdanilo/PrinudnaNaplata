@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PrinudnaNaplata.Models.Dtos.Case;
-using PrinudnaNaplata.Models.Dtos.Debtor;
 using PrinudnaNaplata.Services.Interfaces;
 using PrinudnaNaplata.Services.Printing.Interfaces;
 
