@@ -151,8 +151,12 @@ namespace PrinudnaNaplata.Repositories.Implementations
                                     (@PredlPokrImovina IS NULL OR @PredlPokrImovina = partije.PredlPokrImovina) AND
                                     (@PredlNepokImovina IS NULL OR @PredlNepokImovina = partije.PredlNepokImovina) AND
                                     (@Hipoteka IS NULL OR @Hipoteka = partije.Hipoteka) AND
-                                    (@Nekretnina IS NULL OR @Nekretnina = duznik.Nekretnina) AND
-                                    (@Vozila IS NULL OR @Vozila = duznik.Vozila) AND
+                                    (@Nekretnina IS NULL
+                                        OR (@Nekretnina = 1 AND duznik.Nekretnina IS NOT NULL AND duznik.Nekretnina <> '')
+                                        OR (@Nekretnina = 0 AND (duznik.Nekretnina IS NULL OR duznik.Nekretnina = ''))) AND
+                                    (@Vozila IS NULL
+                                        OR (@Vozila = 1 AND duznik.Vozila IS NOT NULL AND duznik.Vozila <> '')
+                                        OR (@Vozila = 0 AND (duznik.Vozila IS NULL OR duznik.Vozila = ''))) AND
                                     (@Penzioner IS NULL OR @Penzioner = duznik.Penzioner) AND
                                     (@UkupanDug IS NULL OR  dugovanja.UkupnoDugovanje >= @UkupanDug) AND
                                     (@KlijentID IS NULL OR @KlijentID = 0 OR partije.KlijentID = @KlijentID) AND
@@ -244,7 +248,25 @@ namespace PrinudnaNaplata.Repositories.Implementations
             if (existing is null)
                 return null;
 
-            dbContext.Entry(existing).CurrentValues.SetValues(request);
+            var entry = dbContext.Entry(existing);
+            entry.CurrentValues.SetValues(request);
+
+            // Columns the case form never sends: keep what is already in the database,
+            // otherwise saving from the page would overwrite them with null/false
+            foreach (var name in new[]
+            {
+                nameof(Partija.PrimioDana),
+                nameof(Partija.PoravnanjeDatum),
+                nameof(Partija.PresudaDatum),
+                nameof(Partija.Platio),
+                nameof(Partija.Storniran),
+                nameof(Partija.PoslatNaBlagajnu)
+            })
+            {
+                var property = entry.Property(name);
+                property.CurrentValue = property.OriginalValue;
+            }
+
             await dbContext.SaveChangesAsync();
 
             return existing;

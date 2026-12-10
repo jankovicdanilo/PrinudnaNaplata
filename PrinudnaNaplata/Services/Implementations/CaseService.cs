@@ -89,7 +89,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 return Result<CaseUpdateResponseDto>.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
             }
 
-            var result = caseMapper.ToUpdateResponseDto(caseDomain);
+            var result = caseMapper.ToUpdateResponseDto(updated);
 
             logger.LogInformation("Case {CaseId} updated", request.PartijaID);
             return Result<CaseUpdateResponseDto>.Ok(result);
