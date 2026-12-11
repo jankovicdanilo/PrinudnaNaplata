@@ -46,7 +46,8 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Duznik>(e =>
         {
             e.HasKey(x => x.DuznikID);
-            e.Property(x => x.ZavedenKodPov).HasMaxLength(50);
+            e.Property(x => x.ZavedenKodPov).HasMaxLength(100);
+            e.HasIndex(x => x.ZavedenKodPov).IsUnique().HasFilter("[ZavedenKodPov] IS NOT NULL");
             e.Property(x => x.Ime).HasMaxLength(1023);
             e.Property(x => x.Mjesto).HasMaxLength(1023);
             e.Property(x => x.Adresa).HasMaxLength(1023);

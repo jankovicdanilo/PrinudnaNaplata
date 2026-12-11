@@ -27,18 +27,23 @@ export function clearSession() {
   sessionStorage.removeItem(USERNAME_KEY);
 }
 
+// By default, failures are logged and resolve to `null` so most callers can
+// stay simple. Pass `throwOnError: true` when the caller needs to show the
+// server's actual message/errorCode/errors (e.g. form validation).
 export async function apiFetch(url, options = {}) {
   if (!API_URL) {
     console.error('apiFetch error: VITE_API_URL is not configured');
     return null;
   }
 
+  const { throwOnError, ...fetchOptions } = options;
+
   try {
     const response = await fetch(url, {
-      ...options,
+      ...fetchOptions,
       headers: {
         Authorization: `Bearer ${getToken()}`,
-        ...options.headers,
+        ...fetchOptions.headers,
       },
       credentials: 'include',
     });
@@ -46,27 +51,32 @@ export async function apiFetch(url, options = {}) {
     if (response.status === 401) {
       clearSession();
       window.location.href = '/';
+      if (throwOnError) throw new Error('Unauthorized');
       return null;
     }
 
     if (!response.ok) {
       let message = `Request failed: ${response.status}`;
       let errorCode;
+      let errors;
       try {
         const envelope = await response.json();
         message = envelope.message ?? message;
         errorCode = envelope.errorCode;
+        errors = envelope.errors;
       } catch {
         /* no JSON body on this failure */
       }
       const error = new Error(message);
       error.errorCode = errorCode;
+      error.errors = errors;
       throw error;
     }
 
     const json = await response.json();
     return json.data;
   } catch (error) {
+    if (throwOnError) throw error;
     console.error('apiFetch error:', error);
     return null;
   }

@@ -8,7 +8,7 @@
         public string? Mjesto { get; set; }
         public string? Adresa { get; set; }
         public string? JMBG { get; set; }
-        public string? RegBr { get; set; }
+        public string? RegBroj { get; set; }
         public string? LicniBroj { get; set; }
         public int? PreduzeceID { get; set; }
         public bool Nepoznat { get; set; }
