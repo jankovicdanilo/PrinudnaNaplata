@@ -4,8 +4,8 @@ export function envelope(data) {
   return new Response(JSON.stringify({ data, success: true }), { status: 200 });
 }
 
-export function errorResponse(status, message = 'Greska') {
-  return new Response(JSON.stringify({ message, success: false }), { status });
+export function errorResponse(status, message = 'Greska', errorCode, errors) {
+  return new Response(JSON.stringify({ message, success: false, errorCode, errors }), { status });
 }
 
 export function mockFetchRoutes(routes) {

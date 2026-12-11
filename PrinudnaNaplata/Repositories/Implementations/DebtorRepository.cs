@@ -126,5 +126,37 @@ namespace PrinudnaNaplata.Repositories.Implementations
             return PagedResult<DebtorListItemDto>.Create(items, totalCount, filter.PageNumber, filter.PageSize);
         }
 
+        public async Task<bool> CodeExistsAsync(string code, int? excludeId = null)
+        {
+            return await dbContext.Duznici.AnyAsync(d => 
+                d.ZavedenKodPov == code && (excludeId == null || d.DuznikID != excludeId));
+        }
+
+        public async Task<Duznik> CreateAsync(Duznik debtor)
+        {
+            dbContext.Duznici.Add(debtor);
+            await dbContext.SaveChangesAsync();
+
+            return debtor;
+        }
+
+        public async Task<Duznik?> UpdateAsync(Duznik debtor)
+        {
+            var existing = await dbContext.Duznici.FindAsync(debtor.DuznikID);
+            if(existing == null)
+            {
+                return null;
+            }
+
+            var entry = dbContext.Entry(existing);
+            entry.CurrentValues.SetValues(debtor);
+
+            var marked = entry.Property(nameof(Duznik.Oznacen));
+            marked.CurrentValue = marked.OriginalValue;
+
+            await dbContext.SaveChangesAsync();
+
+            return existing;
+        }
     }
 }

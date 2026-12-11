@@ -758,6 +758,36 @@ body.dark-body {
 }
 .loading-overlay.show { display: flex; }
 
+/* ─── Form dialog (debtor create/edit) ──────────────────── */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-dialog {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px 22px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.modal-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.is-invalid {
+    border-color: #dc2626 !important;
+}
+
 /* ─── Alert toast ────────────────────────────────────── */
 .alert-toast {
     position: fixed;

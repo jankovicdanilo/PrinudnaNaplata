@@ -1,13 +1,22 @@
 import { render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { envelope, errorResponse, mockFetchRoutes } from '../test/mockFetch';
+
+function DebtorDestination() {
+  const { id } = useParams();
+  return <div>Dužnik {id}</div>;
+}
 
 async function renderPage() {
   const { default: DebtorsListPage } = await import('./DebtorsListPage.jsx');
   return render(
-    <MemoryRouter>
-      <DebtorsListPage />
+    <MemoryRouter initialEntries={['/duznici']}>
+      <Routes>
+        <Route path="/duznici" element={<DebtorsListPage />} />
+        <Route path="/duznici/:id" element={<DebtorDestination />} />
+      </Routes>
     </MemoryRouter>
   );
 }
@@ -56,5 +65,25 @@ describe('DebtorsListPage', () => {
     await renderPage();
 
     await waitFor(() => expect(screen.getByText('Unesite kriterijume i kliknite Prikaži')).toBeInTheDocument());
+  });
+
+  it('opens the create form from the "Dodaj dužnika" button and navigates to the new debtor after saving', async () => {
+    global.fetch = vi.fn((url, options) => {
+      if (options?.method === 'POST') {
+        return Promise.resolve(envelope({ duznikID: 42, zavedenKodPov: '123', ime: 'Novi Dužnik' }));
+      }
+      if (String(url).includes('/client')) return Promise.resolve(envelope([]));
+      if (String(url).includes('/debtor?')) return Promise.resolve(envelope({ items: [], totalCount: 0 }));
+      return Promise.resolve(errorResponse(404));
+    });
+    const user = userEvent.setup();
+    await renderPage();
+
+    await user.click(screen.getByRole('button', { name: /Dodaj dužnika/i }));
+    await user.type(screen.getByLabelText(/Zaveden kod pov\./), '123');
+    await user.type(screen.getByLabelText(/Ime/), 'Novi Dužnik');
+    await user.click(screen.getByRole('button', { name: /Sačuvaj/i }));
+
+    await waitFor(() => expect(screen.getByText('Dužnik 42')).toBeInTheDocument());
   });
 });

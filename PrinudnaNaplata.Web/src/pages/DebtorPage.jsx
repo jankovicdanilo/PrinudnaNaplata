@@ -6,6 +6,7 @@ import { useBodyClass } from '../hooks/useBodyClass';
 import Navbar from '../components/Navbar';
 import TabBar from '../components/TabBar';
 import DebtorCard from '../components/DebtorCard';
+import DebtorFormDialog from '../components/DebtorFormDialog';
 import LoadingOverlay from '../components/LoadingOverlay';
 
 const TABS = [
@@ -25,6 +26,7 @@ export default function DebtorPage() {
   const [duznik, setDuznik] = useState(null);
   const [partije, setPartije] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showEditForm, setShowEditForm] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -84,7 +86,7 @@ export default function DebtorPage() {
             </div>
 
             {duznik ? (
-              <DebtorCard data={duznik} actions="edit" onEdit={() => {}} onDelete={() => {}} />
+              <DebtorCard data={duznik} actions="edit" onEdit={() => setShowEditForm(true)} onDelete={() => {}} />
             ) : (
               <p className="small text-muted">Učitavanje...</p>
             )}
@@ -142,6 +144,18 @@ export default function DebtorPage() {
       </div>
 
       <LoadingOverlay show={loading} />
+
+      {showEditForm && (
+        <DebtorFormDialog
+          mode="edit"
+          debtor={duznik}
+          onClose={() => setShowEditForm(false)}
+          onSaved={(updated) => {
+            setDuznik(updated);
+            setShowEditForm(false);
+          }}
+        />
+      )}
     </>
   );
 }
