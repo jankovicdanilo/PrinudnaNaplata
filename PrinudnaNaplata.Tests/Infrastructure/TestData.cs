@@ -27,7 +27,7 @@ public static class TestData
     {
         var debtor = new Duznik
         {
-            ZavedenKodPov = "ZK-" + Guid.NewGuid().ToString("N")[..6],
+            ZavedenKodPov = "ZK-" + Guid.NewGuid().ToString("N")[..12],
             Ime = "Test Duznik"
         };
         customize?.Invoke(debtor);

@@ -11,14 +11,15 @@ public class DebtorRepositoryTests : IntegrationTestBase
     private Task<T> WithRepoAsync<T>(Func<IDebtorRepository, Task<T>> action)
         => WithServiceAsync<T, IDebtorRepository>(action);
 
-    // EXPECTED RED until ORDER BY gets the DuznikID tiebreaker.
+    // Codes are null on purpose: the unique index forbids equal non-null codes,
+    // and null codes still tie on the sort key, so the DuznikID tiebreaker is tested.
     [Fact]
     public async Task Paging_WithIdenticalSortKey_ReturnsEveryDebtorExactlyOnce()
     {
         await WithDbAsync(async db =>
         {
             for (var i = 0; i < 5; i++)
-                await TestData.AddDebtorAsync(db, d => { d.ZavedenKodPov = "SAME"; d.Ime = $"Duznik {i}"; });
+                await TestData.AddDebtorAsync(db, d => { d.ZavedenKodPov = null; d.Ime = $"Duznik {i}"; });
         });
 
         var seen = new List<int>();
