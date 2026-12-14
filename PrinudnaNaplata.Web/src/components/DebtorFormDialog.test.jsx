@@ -82,6 +82,41 @@ describe('DebtorFormDialog', () => {
     await vi.waitFor(() => expect(onSaved).toHaveBeenCalled());
   });
 
+  it('carries forward fields the form has no UI for, so editing does not clear them', async () => {
+    let sentBody;
+    global.fetch = vi.fn((url, options) => {
+      sentBody = JSON.parse(options.body);
+      return Promise.resolve(envelope({ duznikID: 7, ime: 'Ana Izmijenjena' }));
+    });
+    const user = userEvent.setup();
+    await renderDialog({
+      mode: 'edit',
+      debtor: {
+        duznikID: 7,
+        zavedenKodPov: '55',
+        ime: 'Ana Anić',
+        preduzeceID: 3,
+        nekretnina: 'Stan, Podgorica',
+        vozila: 'Golf 5',
+        brojeviRacuna: '123-456-789',
+      },
+      onClose: vi.fn(),
+      onSaved: vi.fn(),
+    });
+
+    const imeInput = screen.getByLabelText(/^Ime/);
+    await user.clear(imeInput);
+    await user.type(imeInput, 'Ana Izmijenjena');
+    await user.click(screen.getByRole('button', { name: /Sačuvaj/i }));
+
+    await vi.waitFor(() => expect(sentBody).toBeDefined());
+    expect(sentBody.ime).toBe('Ana Izmijenjena');
+    expect(sentBody.preduzeceId).toBe(3);
+    expect(sentBody.nekretnina).toBe('Stan, Podgorica');
+    expect(sentBody.vozila).toBe('Golf 5');
+    expect(sentBody.brojeviRacuna).toBe('123-456-789');
+  });
+
   it('shows the server validation message on a 400 response', async () => {
     global.fetch = vi.fn(() =>
       Promise.resolve(errorResponse(400, 'Ime je obavezno.', 'VALIDATION_ERROR'))

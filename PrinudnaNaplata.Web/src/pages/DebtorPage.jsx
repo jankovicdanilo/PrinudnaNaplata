@@ -105,6 +105,13 @@ export default function DebtorPage() {
             {partije?.length === 0 && <p className="small text-muted">Nema partija.</p>}
             {partije && partije.length > 0 && (
               <table className="table dark-table">
+                <colgroup>
+                  <col style={{ width: '25%' }} />
+                  <col style={{ width: '15%' }} />
+                  <col style={{ width: '20%' }} />
+                  <col style={{ width: '20%' }} />
+                  <col style={{ width: '20%' }} />
+                </colgroup>
                 <thead>
                   <tr>
                     <th>Broj partije</th>

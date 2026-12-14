@@ -151,8 +151,18 @@ namespace PrinudnaNaplata.Repositories.Implementations
             var entry = dbContext.Entry(existing);
             entry.CurrentValues.SetValues(debtor);
 
-            var marked = entry.Property(nameof(Duznik.Oznacen));
-            marked.CurrentValue = marked.OriginalValue;
+            foreach (var name in new[]
+            {
+                nameof(Duznik.Oznacen),
+                nameof(Duznik.PreduzeceID),
+                nameof(Duznik.Nekretnina),
+                nameof(Duznik.Vozila),
+                nameof(Duznik.BrojeviRacuna)
+            })
+            {
+                var marked = entry.Property(name);
+                marked.CurrentValue = marked.OriginalValue;
+            }
 
             await dbContext.SaveChangesAsync();
 

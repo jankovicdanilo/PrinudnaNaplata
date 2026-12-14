@@ -55,6 +55,8 @@ describe('DebtorsListPage', () => {
 
     await waitFor(() => expect(screen.getByText('Petar Petrović')).toBeInTheDocument());
     expect(screen.getByText('150.50')).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Ukupan dug' })).toHaveClass('text-right');
+    expect(screen.getByText('150.50')).toHaveClass('text-right');
   });
 
   it('shows the initial prompt state when the request fails', async () => {

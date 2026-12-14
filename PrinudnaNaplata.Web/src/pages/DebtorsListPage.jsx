@@ -222,12 +222,19 @@ export default function DebtorsListPage() {
             </div>
             <div className="table-responsive">
               <table className="table dark-table">
+                <colgroup>
+                  <col style={{ width: '15%' }} />
+                  <col style={{ width: '35%' }} />
+                  <col style={{ width: '25%' }} />
+                  <col style={{ width: '15%' }} />
+                  <col style={{ width: '10%' }} />
+                </colgroup>
                 <thead>
                   <tr>
                     <th>Zav. kod pov.</th>
                     <th>Ime</th>
                     <th>Mjesto</th>
-                    <th>Ukupan dug</th>
+                    <th className="text-right">Ukupan dug</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -251,7 +258,7 @@ export default function DebtorsListPage() {
                       <td>{d.zavedenKodPov ?? ''}</td>
                       <td>{d.ime ?? ''}</td>
                       <td>{d.mjesto ?? ''}</td>
-                      <td>{d.ukupnoDugovanje ? d.ukupnoDugovanje.toFixed(2) : '0,00'}</td>
+                      <td className="text-right">{d.ukupnoDugovanje ? d.ukupnoDugovanje.toFixed(2) : '0,00'}</td>
                       <td>
                         <Link to={`/duznici/${d.duznikID}`} className="btn-otvori">
                           Otvori

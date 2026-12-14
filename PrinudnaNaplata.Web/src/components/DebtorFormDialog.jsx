@@ -36,6 +36,19 @@ function toFormData(debtor) {
   };
 }
 
+// The create/edit request is a full-object upsert, so fields this form has
+// no UI for (employer link, vehicles, real estate, account numbers) must be
+// carried forward from the loaded record on edit, or they'd be wiped to null.
+function untouchedFields(debtor) {
+  if (!debtor) return {};
+  return {
+    preduzeceId: debtor.preduzeceID ?? null,
+    nekretnina: debtor.nekretnina ?? null,
+    vozila: debtor.vozila ?? null,
+    brojeviRacuna: debtor.brojeviRacuna ?? null,
+  };
+}
+
 function Field({ id, label, value, onChange, required = false, invalid = false }) {
   return (
     <div className="filter-group">
@@ -81,12 +94,13 @@ export default function DebtorFormDialog({ mode, debtor, onClose, onSaved }) {
 
     const url = mode === 'edit' ? `${API_URL}/debtor/${debtor.duznikID}` : `${API_URL}/debtor`;
     const method = mode === 'edit' ? 'PUT' : 'POST';
+    const payload = { ...formData, ...untouchedFields(mode === 'edit' ? debtor : null) };
 
     try {
       const result = await apiFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
         throwOnError: true,
       });
       onSaved(result);

@@ -241,6 +241,7 @@ body.dark-body {
 
 .dark-table {
     width: 100%;
+    table-layout: fixed;
     color: #1e293b;
     border-color: #e2e8f0;
     font-size: 14px;
@@ -251,6 +252,7 @@ body.dark-body {
     color: #64748b;
     font-weight: 500;
     font-size: 12px;
+    text-align: left;
     border-color: #e2e8f0;
     padding: 10px 12px;
 }
@@ -268,6 +270,14 @@ body.dark-body {
     padding: 10px 12px;
     vertical-align: middle;
     border-color: #e2e8f0;
+}
+
+/* Tailwind's `.text-right` utility lives in an `@layer`, which always loses
+   to this file's unlayered rules (plain `@import`, no `layer()`) regardless
+   of specificity — so the align-right override for table headers/cells has
+   to be declared here directly instead of relying on the Tailwind class. */
+.dark-table .text-right {
+    text-align: right;
 }
 
 /* ─── BUTTONS ────────────────────────────────────────── */
@@ -411,7 +421,7 @@ body.dark-body {
 }
 
 .tbl-date { width: 118px; min-width: 118px; }
-.tbl-num  { width: 80px;  min-width: 60px; }
+.tbl-num  { width: 80px;  min-width: 60px; text-align: right; }
 
 .row-editing td { background: #f8fafc; }
 
