@@ -17,7 +17,7 @@ namespace PrinudnaNaplata.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.26")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -291,12 +291,16 @@ namespace PrinudnaNaplata.Migrations
                         .HasColumnType("nvarchar(1023)");
 
                     b.Property<string>("ZavedenKodPov")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("DuznikID");
 
                     b.HasIndex("PreduzeceID");
+
+                    b.HasIndex("ZavedenKodPov")
+                        .IsUnique()
+                        .HasFilter("[ZavedenKodPov] IS NOT NULL");
 
                     b.ToTable("Duznici");
                 });

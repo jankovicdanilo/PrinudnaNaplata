@@ -241,6 +241,7 @@ body.dark-body {
 
 .dark-table {
     width: 100%;
+    table-layout: fixed;
     color: #1e293b;
     border-color: #e2e8f0;
     font-size: 14px;
@@ -251,6 +252,7 @@ body.dark-body {
     color: #64748b;
     font-weight: 500;
     font-size: 12px;
+    text-align: left;
     border-color: #e2e8f0;
     padding: 10px 12px;
 }
@@ -268,6 +270,14 @@ body.dark-body {
     padding: 10px 12px;
     vertical-align: middle;
     border-color: #e2e8f0;
+}
+
+/* Tailwind's `.text-right` utility lives in an `@layer`, which always loses
+   to this file's unlayered rules (plain `@import`, no `layer()`) regardless
+   of specificity — so the align-right override for table headers/cells has
+   to be declared here directly instead of relying on the Tailwind class. */
+.dark-table .text-right {
+    text-align: right;
 }
 
 /* ─── BUTTONS ────────────────────────────────────────── */
@@ -411,7 +421,7 @@ body.dark-body {
 }
 
 .tbl-date { width: 118px; min-width: 118px; }
-.tbl-num  { width: 80px;  min-width: 60px; }
+.tbl-num  { width: 80px;  min-width: 60px; text-align: right; }
 
 .row-editing td { background: #f8fafc; }
 
@@ -757,6 +767,36 @@ body.dark-body {
     justify-content: center;
 }
 .loading-overlay.show { display: flex; }
+
+/* ─── Form dialog (debtor create/edit) ──────────────────── */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-dialog {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px 22px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.modal-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.is-invalid {
+    border-color: #dc2626 !important;
+}
 
 /* ─── Alert toast ────────────────────────────────────── */
 .alert-toast {

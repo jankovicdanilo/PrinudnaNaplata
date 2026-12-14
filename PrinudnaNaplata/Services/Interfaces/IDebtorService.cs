@@ -7,5 +7,7 @@ namespace PrinudnaNaplata.Services.Interfaces
     {
         Task<Result<PagedResult<DebtorListItemDto>>> GetAllAsync(DebtorFilterDto filter);
         Task<Result<DebtorResponseDto>> GetByIdAsync(int id);
+        Task<Result<DebtorResponseDto>> CreateAsync(DebtorUpsertRequestDto request);
+        Task<Result<DebtorResponseDto>> UpdateAsync(int id, DebtorUpsertRequestDto request);
     }
 }

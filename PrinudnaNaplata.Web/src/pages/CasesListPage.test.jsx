@@ -58,6 +58,8 @@ describe('CasesListPage', () => {
     await renderPage();
 
     await waitFor(() => expect(screen.getByText('12/2024')).toBeInTheDocument());
+    expect(screen.getByRole('columnheader', { name: 'Sudske takse' })).toHaveClass('text-right');
+    expect(screen.getByText('10.00')).toHaveClass('text-right');
   });
 
   it('stays in the no-results state when the search fails', async () => {

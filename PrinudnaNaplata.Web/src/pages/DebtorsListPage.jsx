@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { API_URL, apiFetch } from '../api/client';
 import { PAGE_SIZE } from '../utils/constants';
 import { getSelectedKlijentId } from '../hooks/useKlijent';
@@ -8,6 +8,7 @@ import { useBodyClass } from '../hooks/useBodyClass';
 import Navbar from '../components/Navbar';
 import TabBar from '../components/TabBar';
 import Pagination from '../components/Pagination';
+import DebtorFormDialog from '../components/DebtorFormDialog';
 
 const emptyFilters = {
   zavedenkodpov: '',
@@ -29,11 +30,13 @@ const emptyFilters = {
 
 export default function DebtorsListPage() {
   useBodyClass('dark-body');
+  const navigate = useNavigate();
   const [filters, setFilters] = useState(emptyFilters);
   const [page, setPage] = useState(1);
   const [items, setItems] = useState(null);
   const [totalCount, setTotalCount] = useState(0);
   const [filtersVisible, setFiltersVisible] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(false);
 
   const load = useCallback(async (currentFilters, currentPage) => {
     const boolVal = (v) => (v === '' ? null : v === 'true');
@@ -97,6 +100,11 @@ export default function DebtorsListPage() {
     setFilters(emptyFilters);
     setPage(1);
     load(emptyFilters, 1);
+  }
+
+  function handleCreated(created) {
+    setShowAddForm(false);
+    if (created?.duznikID) navigate(`/duznici/${created.duznikID}`);
   }
 
   return (
@@ -208,15 +216,25 @@ export default function DebtorsListPage() {
           <div className="results-card">
             <div className="mb-3 flex items-center justify-between">
               <span className="small text-muted">{items ? `${totalCount} rezultata` : ''}</span>
+              <button className="btn btn-primary btn-sm" onClick={() => setShowAddForm(true)}>
+                <i className="bi bi-plus-lg"></i> Dodaj dužnika
+              </button>
             </div>
             <div className="table-responsive">
               <table className="table dark-table">
+                <colgroup>
+                  <col style={{ width: '15%' }} />
+                  <col style={{ width: '35%' }} />
+                  <col style={{ width: '25%' }} />
+                  <col style={{ width: '15%' }} />
+                  <col style={{ width: '10%' }} />
+                </colgroup>
                 <thead>
                   <tr>
                     <th>Zav. kod pov.</th>
                     <th>Ime</th>
                     <th>Mjesto</th>
-                    <th>Ukupan dug</th>
+                    <th className="text-right">Ukupan dug</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -240,7 +258,7 @@ export default function DebtorsListPage() {
                       <td>{d.zavedenKodPov ?? ''}</td>
                       <td>{d.ime ?? ''}</td>
                       <td>{d.mjesto ?? ''}</td>
-                      <td>{d.ukupnoDugovanje ? d.ukupnoDugovanje.toFixed(2) : '0,00'}</td>
+                      <td className="text-right">{d.ukupnoDugovanje ? d.ukupnoDugovanje.toFixed(2) : '0,00'}</td>
                       <td>
                         <Link to={`/duznici/${d.duznikID}`} className="btn-otvori">
                           Otvori
@@ -255,6 +273,10 @@ export default function DebtorsListPage() {
           </div>
         </main>
       </div>
+
+      {showAddForm && (
+        <DebtorFormDialog mode="create" onClose={() => setShowAddForm(false)} onSaved={handleCreated} />
+      )}
     </>
   );
 }

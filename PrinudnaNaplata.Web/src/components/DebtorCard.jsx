@@ -32,7 +32,7 @@ export default function DebtorCard({ data, actions, onEdit, onDelete }) {
       <Row label="Adresa" value={data.adresa} />
       <Row label="Prebivalište" value={data.prebivaliste} />
       <Row label="JMBG" value={data.jmbg} />
-      <Row label="Reg br." value={data.regBr} />
+      <Row label="Reg br." value={data.regBroj} />
       <Row label="Lični broj" value={data.licniBroj} />
       <Row label="Zaposlen kod" value={data.zaposlenKod} />
       <CheckRow label="Nepoznat" value={data.nepoznat} />

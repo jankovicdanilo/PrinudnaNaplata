@@ -569,6 +569,16 @@ export default function CasesListPage() {
           </div>
           <div className="table-responsive">
             <table className="table dark-table">
+              <colgroup>
+                <col style={{ width: '12%' }} />
+                <col style={{ width: '18%' }} />
+                <col style={{ width: '9%' }} />
+                <col style={{ width: '9%' }} />
+                <col style={{ width: '12%' }} />
+                <col style={{ width: '12%' }} />
+                <col style={{ width: '10%' }} />
+                <col style={{ width: '18%' }} />
+              </colgroup>
               <thead>
                 <tr>
                   <th>Br. partije</th>
@@ -577,7 +587,7 @@ export default function CasesListPage() {
                   <th>IV br.</th>
                   <th>Predato dana</th>
                   <th>Donijeto dana</th>
-                  <th>Sudske takse</th>
+                  <th className="text-right">Sudske takse</th>
                   <th></th>
                 </tr>
               </thead>
@@ -609,7 +619,7 @@ export default function CasesListPage() {
                         <td>{p.iVb ?? ''}</td>
                         <td>{formatDate(p.predatoDana)}</td>
                         <td>{formatDate(p.donetoDana)}</td>
-                        <td>{p.sudskeTakse != null ? p.sudskeTakse.toFixed(2) : ''}</td>
+                        <td className="text-right">{p.sudskeTakse != null ? p.sudskeTakse.toFixed(2) : ''}</td>
                         <td className="text-nowrap">
                           <button className="btn-izmijeni" onClick={() => startEdit(p)}>
                             Izmijeni

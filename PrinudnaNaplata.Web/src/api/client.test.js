@@ -56,6 +56,33 @@ describe('api client', () => {
     expect(loggedError?.errorCode).toBe('CASE_NOT_FOUND');
   });
 
+  it('throws the envelope message/errorCode instead of returning null when throwOnError is set', async () => {
+    vi.stubEnv('VITE_API_URL', 'https://localhost:7206/api');
+    const { apiFetch } = await import('./client.js');
+    vi.spyOn(global, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ message: 'Dužnik već postoji.', errorCode: 'DUPLICATE_CODE' }), { status: 409 })
+    );
+
+    await expect(
+      apiFetch('https://localhost:7206/api/debtor', { method: 'POST', throwOnError: true })
+    ).rejects.toMatchObject({ message: 'Dužnik već postoji.', errorCode: 'DUPLICATE_CODE' });
+  });
+
+  it('still redirects but throws instead of returning null on a 401 when throwOnError is set', async () => {
+    vi.stubEnv('VITE_API_URL', 'https://localhost:7206/api');
+    const { apiFetch } = await import('./client.js');
+    localStorage.setItem('token', 'expired-token');
+    vi.spyOn(global, 'fetch').mockResolvedValue(new Response(null, { status: 401 }));
+    delete window.location;
+    window.location = { href: '/partije' };
+
+    await expect(
+      apiFetch('https://localhost:7206/api/debtor', { throwOnError: true })
+    ).rejects.toThrow();
+    expect(localStorage.getItem('token')).toBeNull();
+    expect(window.location.href).toBe('/');
+  });
+
   it('falls back to a generic message when a failed response has no JSON body', async () => {
     vi.stubEnv('VITE_API_URL', 'https://localhost:7206/api');
     const { apiFetch } = await import('./client.js');
