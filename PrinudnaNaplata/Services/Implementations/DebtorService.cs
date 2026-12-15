@@ -30,7 +30,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (debtorDomain == null)
             {
                 logger.LogWarning("Debtor {DebtorId} not found", id);
-                return Result<DebtorResponseDto>.Fail($"Debtor with id {id} not found", "INVALID_ID");
+                return Result<DebtorResponseDto>.Fail($"Debtor with id {id} not found", "INVALID_ID", ErrorType.NotFound);
             }
 
             var result = debtorMapper.ToResponseDto(debtorDomain);
@@ -94,7 +94,7 @@ namespace PrinudnaNaplata.Services.Implementations
                 if(updated == null)
                 {
                     logger.LogWarning("Debtor update failed: debtor {DebtorId} not found", id);
-                    return Result<DebtorResponseDto>.Fail($"Debtor with id {id} not found", "INVALID_ID");
+                    return Result<DebtorResponseDto>.Fail($"Debtor with id {id} not found", "INVALID_ID", ErrorType.NotFound);
                 }
 
                 logger.LogInformation("Debtor {DebtorId} updated", id);
@@ -115,7 +115,7 @@ namespace PrinudnaNaplata.Services.Implementations
             ex.InnerException is SqlException { Number: 2601 or 2627 };
 
         private static Result<DebtorResponseDto> DuplicateCode() =>
-            Result<DebtorResponseDto>.Fail("A debtor with this code already exists", "DUPLICATE_CODE");
+            Result<DebtorResponseDto>.Fail("A debtor with this code already exists", "DUPLICATE_CODE", ErrorType.Conflict);
 
         private static DebtorUpsertRequestDto Normalize(DebtorUpsertRequestDto r) => r with
         {

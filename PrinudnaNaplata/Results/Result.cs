@@ -11,51 +11,42 @@
         Internal
     }
 
-    public class Result<T>
+    public class Result
     {
-        public bool Success { get; set; }
-        public string? Message { get; set; }
-        public string? ErrorCode { get; set; }
-        public ErrorType? ErrorType { get; set; }
-        public T? Data { get; set; }
+        public bool Success { get; protected init; }
+        public string? Message { get; protected init; }
+        public string? ErrorCode { get; protected init; }
+        public ErrorType? ErrorType { get; protected init; }
+        public List<string> Errors { get; protected init; } = new();
 
-        public static Result<T> Ok(T data, string message = "") => new()
-        {
-            Success = true,
-            Message = message,
-            Data = data
-        };
+        protected Result() { }
 
-        public static Result<T> Fail(string message, string? errorCode = null,
-            ErrorType? errorType = null) => new()
+        public static Result Ok() => new() { Success = true };
+
+        // The error type is required on purpose: the compiler lists every call to update
+        public static Result Fail(string message, string errorCode, ErrorType errorType, IEnumerable<string>? errors = null) =>
+            new()
             {
-                Success = false,
                 Message = message,
                 ErrorCode = errorCode,
-                ErrorType = errorType
+                ErrorType = errorType,
+                Errors = errors?.ToList() ?? new()
             };
     }
 
-    public class Result
+    public class Result<T> : Result
     {
-        public bool Success { get; set; }
-        public string Message { get; set; } = string.Empty;
-        public string? ErrorCode { get; set; }
-        public ErrorType? ErrorType { get; set; }
+        public T? Data { get; private init; }
 
-        public static Result Ok(string message = "") => new()
-        {
-            Success = true,
-            Message = message
-        };
+        public static Result<T> Ok(T data) => new() { Success = true, Data = data };
 
-        public static Result Fail(string message, string? errorCode = null,
-            ErrorType? errorType = null) => new()
+        public static new Result<T> Fail(string message, string errorCode, ErrorType errorType, IEnumerable<string>? errors = null) =>
+            new()
             {
-                Success = false,
                 Message = message,
                 ErrorCode = errorCode,
-                ErrorType = errorType
+                ErrorType = errorType,
+                Errors = errors?.ToList() ?? new()
             };
     }
 }

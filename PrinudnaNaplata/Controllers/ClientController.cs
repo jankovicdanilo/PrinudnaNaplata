@@ -15,11 +15,6 @@ namespace PrinudnaNaplata.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllAsync()
-        {
-            var result = await clientService.GetAllAsync();
-
-            return Ok(result);
-        }
+        public async Task<IActionResult> GetAllAsync() => HandleResult(await  clientService.GetAllAsync());
     }
 }

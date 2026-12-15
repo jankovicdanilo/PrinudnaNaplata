@@ -37,7 +37,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (caseDomain == null)
             {
                 logger.LogWarning("Case {CaseId} not found", id);
-                return Result<CaseResponseDto?>.Fail($"Case with id {id} doesn't exist", "INVALID_ID");
+                return Result<CaseResponseDto?>.Fail($"Case with id {id} doesn't exist", "INVALID_ID", ErrorType.NotFound);
             }
 
             var result = caseMapper.ToResponseDto(caseDomain);
@@ -62,7 +62,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (caseDomain == null)
             {
                 logger.LogWarning("Quick update failed: case {CaseId} not found", request.PartijaID);
-                return Result.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
+                return Result.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID", ErrorType.NotFound);
             }
 
             caseDomain.ResenjeBroj = request.ResenjeBroj;
@@ -85,7 +85,7 @@ namespace PrinudnaNaplata.Services.Implementations
             if (updated == null)
             {
                 logger.LogWarning("Update failed: case {CaseId} not found", request.PartijaID);
-                return Result<CaseUpdateResponseDto>.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID");
+                return Result<CaseUpdateResponseDto>.Fail($"Case with id {request.PartijaID} not found", "INVALID_ID", ErrorType.NotFound);
             }
 
             var result = caseMapper.ToUpdateResponseDto(updated);
