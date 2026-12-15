@@ -5,7 +5,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CourtController : ControllerBase
+    public class CourtController : BaseController
     {
         private readonly ICourtService courtService;
 

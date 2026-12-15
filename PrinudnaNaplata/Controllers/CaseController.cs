@@ -8,7 +8,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CaseController : ControllerBase
+    public class CaseController : BaseController
     {
         private readonly ICaseService caseService;
         private readonly ICasePrintService casePrintService;

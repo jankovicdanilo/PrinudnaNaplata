@@ -9,7 +9,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthController : ControllerBase
+    public class AuthController : BaseController
     {
         private readonly IAuthService authService;
         private readonly UserManager<IdentityUser> userManager;
@@ -97,7 +97,7 @@ namespace PrinudnaNaplata.Controllers
 
             if (!result.Success)
             {
-                return BadRequest(new { result.Message, result.Errors });
+                return BadRequest(new { result.Message, result.ErrorCode });
             }
 
             return Ok(result);
@@ -111,7 +111,7 @@ namespace PrinudnaNaplata.Controllers
 
             if (!result.Success)
             {
-                return BadRequest(new { result.Message, result.Errors });
+                return BadRequest(new { result.Message, result.ErrorCode });
             }
 
             return Ok(result);
@@ -124,7 +124,7 @@ namespace PrinudnaNaplata.Controllers
             var result = await authService.ResetPasswordWithTokenAsync(request.Email, request.Token, request.NewPassword);
 
             if (!result.Success)
-                return BadRequest(new { result.Message, result.Errors });
+                return BadRequest(new { result.Message, result.ErrorCode });
 
             return Ok(result);
         }

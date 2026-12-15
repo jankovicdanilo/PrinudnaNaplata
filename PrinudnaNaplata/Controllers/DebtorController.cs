@@ -10,7 +10,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DebtorController : ControllerBase
+    public class DebtorController : BaseController
     {
         private readonly IDebtorService debtorService;
         private readonly DebtorFilterValidator debtorFilterValidator;

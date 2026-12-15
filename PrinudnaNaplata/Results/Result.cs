@@ -1,55 +1,61 @@
 ﻿namespace PrinudnaNaplata.Results
 {
+    public enum ErrorType
+    {
+        Validation,
+        NotFound,
+        Conflict,
+        Unauthorized,
+        Forbidden,
+        UpstreamFailure,
+        Internal
+    }
+
     public class Result<T>
     {
+        public bool Success { get; set; }
+        public string? Message { get; set; }
+        public string? ErrorCode { get; set; }
+        public ErrorType? ErrorType { get; set; }
         public T? Data { get; set; }
 
-        public bool Success { get; set; }
-
-        public string? Message { get; set; }
-
-        public string? ErrorCode { get; set; }
-
-        public List<string> Errors { get; set; } = new List<string>();
-
-        public static Result<T> Ok() =>
-        new Result<T> { Success = true };
-
-        public static Result<T> Ok(T data) =>
-            new Result<T> { Data = data, Success = true };
-
-        public static Result<T> Ok(T data, string message)
+        public static Result<T> Ok(T data, string message = "") => new()
         {
-            return new Result<T> { Data = data, Success = true, Message = message };
-        }
+            Success = true,
+            Message = message,
+            Data = data
+        };
 
-        public static Result<T> Fail(string message, string errorCode) =>
-            new Result<T> { Success = false, Message = message, ErrorCode = errorCode };
-
-        public static Result<T> Fail(IEnumerable<string> errors)
-        {
-            return new Result<T>
+        public static Result<T> Fail(string message, string? errorCode = null,
+            ErrorType? errorType = null) => new()
             {
                 Success = false,
-                Errors = errors.ToList()
+                Message = message,
+                ErrorCode = errorCode,
+                ErrorType = errorType
             };
-        }
     }
 
     public class Result
     {
         public bool Success { get; set; }
-        public string? Message { get; set; }
+        public string Message { get; set; } = string.Empty;
         public string? ErrorCode { get; set; }
-        public List<string> Errors { get; set; } = new List<string>();
+        public ErrorType? ErrorType { get; set; }
 
-        public static Result Ok() =>
-            new Result { Success = true };
+        public static Result Ok(string message = "") => new()
+        {
+            Success = true,
+            Message = message
+        };
 
-        public static Result Fail(string errorCode, string message) =>
-            new Result { Success = false, Message = message, ErrorCode = errorCode };
-
-        public static Result Fail(IEnumerable<string> errors) =>
-            new Result { Success = false, Errors = errors.ToList() };
+        public static Result Fail(string message, string? errorCode = null,
+            ErrorType? errorType = null) => new()
+            {
+                Success = false,
+                Message = message,
+                ErrorCode = errorCode,
+                ErrorType = errorType
+            };
     }
 }
