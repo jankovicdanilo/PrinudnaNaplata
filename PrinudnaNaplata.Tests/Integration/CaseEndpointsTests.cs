@@ -43,7 +43,7 @@ public class CaseEndpointsTests : IntegrationTestBase
         var response = await client.GetAsync($"/api/case/{seeded.PartijaID}");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var data = (await ReadJsonAsync(response)).GetProperty("data");
+        var data = (await ReadJsonAsync(response));
         Assert.Equal("25", data.GetProperty("brojPartije").GetString());
         Assert.Equal("1828/13", data.GetProperty("resenjeBroj").GetString());
         Assert.Equal(563.06m, data.GetProperty("iznosDuga").GetDecimal());
@@ -65,7 +65,7 @@ public class CaseEndpointsTests : IntegrationTestBase
         });
         var client = await CreateAuthenticatedClientAsync();
 
-        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}"))).GetProperty("data");
+        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}")));
 
         Assert.Equal(659.06m, data.GetProperty("trenutniDug").GetDecimal());
     }
@@ -85,7 +85,7 @@ public class CaseEndpointsTests : IntegrationTestBase
         });
         var client = await CreateAuthenticatedClientAsync();
 
-        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}"))).GetProperty("data");
+        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}")));
 
         Assert.Equal(115m, data.GetProperty("trenutniDug").GetDecimal());
     }
@@ -128,7 +128,7 @@ public class CaseEndpointsTests : IntegrationTestBase
         Assert.Equal(HttpStatusCode.OK, put.StatusCode);
 
         // Reload from the API: proves the data was really saved, not just echoed
-        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}"))).GetProperty("data");
+        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}")));
         Assert.Equal("novo", data.GetProperty("napomena").GetString());
         Assert.Equal(250.5m, data.GetProperty("iznosDuga").GetDecimal());
         Assert.Equal(new DateTime(2013, 6, 1), data.GetProperty("odlaganjeDo").GetDateTime());
@@ -145,7 +145,7 @@ public class CaseEndpointsTests : IntegrationTestBase
 
         await client.PutAsJsonAsync("/api/case", body);
 
-        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}"))).GetProperty("data");
+        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{seeded.PartijaID}")));
         Assert.Equal("77", data.GetProperty("brojPartije").GetString());
         Assert.True(data.GetProperty("obustavljen").GetBoolean());
         Assert.Equal(75m, data.GetProperty("advTarifa").GetDecimal());
@@ -223,8 +223,8 @@ public class CaseEndpointsTests : IntegrationTestBase
     // The GET payload is a valid PUT body, except for the calculated total
     private static async Task<Dictionary<string, JsonElement>> LoadBodyAsync(HttpClient client, long id)
     {
-        var data = (await ReadJsonAsync(await client.GetAsync($"/api/case/{id}"))).GetProperty("data");
-        var body = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(data.GetRawText())!;
+        var json = await ReadJsonAsync(await client.GetAsync($"/api/case/{id}"));
+        var body = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json.GetRawText())!;
         body["trenutniDug"] = JsonSerializer.SerializeToElement<decimal?>(null);
         return body;
     }

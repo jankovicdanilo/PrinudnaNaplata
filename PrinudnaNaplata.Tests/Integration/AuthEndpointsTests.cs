@@ -67,7 +67,7 @@ public class AuthEndpointsTests : IntegrationTestBase
             new { currentPassword = DefaultPassword, newPassword = "NewPass123" });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var data = (await ReadJsonAsync(response)).GetProperty("data");
+        var data = (await ReadJsonAsync(response));
         // Guards the Mapperly UserName -> Username mapping (it used to be able to fail silently)
         Assert.Equal(DefaultUser, data.GetProperty("username").GetString());
         Assert.False(string.IsNullOrWhiteSpace(data.GetProperty("email").GetString()));
@@ -112,7 +112,7 @@ public class AuthEndpointsTests : IntegrationTestBase
             new { id = targetId, newPassword = "Fresh1234" });
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var data = (await ReadJsonAsync(response)).GetProperty("data");
+        var data = (await ReadJsonAsync(response));
         Assert.Equal("other", data.GetProperty("username").GetString());
         Assert.Contains("Administratori", data.GetProperty("roles").EnumerateArray().Select(r => r.GetString()));
 
