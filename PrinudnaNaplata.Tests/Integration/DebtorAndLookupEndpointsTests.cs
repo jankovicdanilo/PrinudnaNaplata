@@ -22,7 +22,7 @@ public class DebtorAndLookupEndpointsTests : IntegrationTestBase
         var response = await client.GetAsync($"/api/debtor/{debtor.DuznikID}");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var data = (await ReadJsonAsync(response)).GetProperty("data");
+        var data = (await ReadJsonAsync(response));
         Assert.Equal("Petar Petrovic", data.GetProperty("ime").GetString());
         Assert.Equal("Kotor", data.GetProperty("mjesto").GetString());
         Assert.True(data.GetProperty("umro").GetBoolean());
@@ -51,7 +51,7 @@ public class DebtorAndLookupEndpointsTests : IntegrationTestBase
         var response = await client.GetAsync("/api/court");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var items = (await ReadJsonAsync(response)).GetProperty("data").EnumerateArray().ToList();
+        var items = (await ReadJsonAsync(response)).EnumerateArray().ToList();
         Assert.Equal(2, items.Count);
         var names = items.Select(i => i.GetProperty("naziv").GetString()).ToList();
         Assert.Contains("Osnovni sud Kotor", names);
@@ -71,7 +71,7 @@ public class DebtorAndLookupEndpointsTests : IntegrationTestBase
         var response = await client.GetAsync("/api/client");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var items = (await ReadJsonAsync(response)).GetProperty("data").EnumerateArray().ToList();
+        var items = (await ReadJsonAsync(response)).EnumerateArray().ToList();
         Assert.Equal(2, items.Count);
         Assert.Contains("Klijent A", items.Select(i => i.GetProperty("naziv").GetString()));
     }

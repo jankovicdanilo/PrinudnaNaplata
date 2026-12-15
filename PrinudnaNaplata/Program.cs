@@ -25,7 +25,7 @@ var configuration = builder.Configuration;
 // ── Logging ───────────────────────────────────────────────────────────────
 builder.Host.UseSerilog((context, config) => config
     .ReadFrom.Configuration(context.Configuration)
-    .WriteTo.Console()
+    .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}")
     .WriteTo.File("logs/prinudnanaplata-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 30));
 
 // ── Database ──────────────────────────────────────────────────────────────
@@ -175,6 +175,8 @@ app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
     context.Response.ContentType = "application/json";
     await context.Response.WriteAsJsonAsync(new { message = "Internal server error" });
 }));
+
+app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
 {

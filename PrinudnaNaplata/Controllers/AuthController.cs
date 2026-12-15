@@ -9,7 +9,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthController : ControllerBase
+    public class AuthController : BaseController
     {
         private readonly IAuthService authService;
         private readonly UserManager<IdentityUser> userManager;
@@ -74,19 +74,13 @@ namespace PrinudnaNaplata.Controllers
 
             var result = await authService.LoginAsync(request);
 
-            if (!result.Success)
-            {
-                return Unauthorized(result.Message);
-            }
-
-            return Ok(result.Data);
+            return result.Success ? Ok(result.Data) : HandleFailure(result);
         }
 
         [HttpPut("changePassword")]
         public async Task<IActionResult> ChangePasswordAsync([FromBody] PasswordChangeRequestDto request)
         {
             var userId = userManager.GetUserId(User);
-
             if (userId == null)
             {
                 logger.LogWarning("Change password called without a user id in the token");
@@ -95,12 +89,7 @@ namespace PrinudnaNaplata.Controllers
 
             var result = await authService.ChangePasswordAsync(userId, request.CurrentPassword, request.NewPassword);
 
-            if (!result.Success)
-            {
-                return BadRequest(new { result.Message, result.Errors });
-            }
-
-            return Ok(result);
+            return result.Success ? Ok(result.Data) : HandleFailure(result);
         }
 
         [HttpPut("resetPassword")]
@@ -109,12 +98,7 @@ namespace PrinudnaNaplata.Controllers
         {
             var result = await authService.ResetPasswordAsync(request.Id, request.NewPassword);
 
-            if (!result.Success)
-            {
-                return BadRequest(new { result.Message, result.Errors });
-            }
-
-            return Ok(result);
+            return result.Success ? Ok(result.Data) : HandleFailure(result);
         }
 
         [HttpPut("resetPasswordWithToken")]
@@ -123,10 +107,7 @@ namespace PrinudnaNaplata.Controllers
         {
             var result = await authService.ResetPasswordWithTokenAsync(request.Email, request.Token, request.NewPassword);
 
-            if (!result.Success)
-                return BadRequest(new { result.Message, result.Errors });
-
-            return Ok(result);
+            return result.Success ? Ok(result.Data) : HandleFailure(result);
         }
     }
 }

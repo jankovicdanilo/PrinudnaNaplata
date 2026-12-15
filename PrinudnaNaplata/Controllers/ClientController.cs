@@ -5,7 +5,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ClientController : ControllerBase
+    public class ClientController : BaseController
     {
         private readonly IClientService clientService;
 
@@ -15,11 +15,6 @@ namespace PrinudnaNaplata.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllAsync()
-        {
-            var result = await clientService.GetAllAsync();
-
-            return Ok(result);
-        }
+        public async Task<IActionResult> GetAllAsync() => HandleResult(await  clientService.GetAllAsync());
     }
 }

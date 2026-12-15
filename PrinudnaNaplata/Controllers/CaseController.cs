@@ -8,7 +8,7 @@ namespace PrinudnaNaplata.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CaseController : ControllerBase
+    public class CaseController : BaseController
     {
         private readonly ICaseService caseService;
         private readonly ICasePrintService casePrintService;
@@ -23,52 +23,19 @@ namespace PrinudnaNaplata.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
-        {
-            var result = await caseService.GetByIdAsync(id);
-
-            if (!result.Success)
-            {
-                return NotFound(new { result.Message, result.ErrorCode });
-            }
-
-            return Ok(result);
-        }
+        public async Task<IActionResult> GetByIdAsync([FromRoute] int id) => HandleResult(await caseService.GetByIdAsync(id));
 
         [HttpGet]
-        public async Task<IActionResult> GetAllAsync([FromQuery] CaseFilterDto filter)
-        {
-            var result = await caseService.GetAllAsync(filter);
-
-            return Ok(result);
-        }
+        public async Task<IActionResult> GetAllAsync([FromQuery] CaseFilterDto filter) => HandleResult(await caseService.GetAllAsync(filter));
 
         [HttpPut]
-        public async Task<IActionResult> UpdateAsync([FromBody] CaseUpdateRequestDto request)
-        {
-            var result = await caseService.UpdateAsync(request);
-
-            if (!result.Success)
-            {
-                return BadRequest(new { result.Message, result.ErrorCode });
-            }
-
-            return Ok(result);
-        }
+        public async Task<IActionResult> UpdateAsync([FromBody] CaseUpdateRequestDto request) => HandleResult(await caseService.UpdateAsync(request));
 
         [HttpPatch]
-        public async Task<IActionResult> QuickUpdateAsync([FromBody] CaseQuickUpdateRequestDto request)
-        {
-            var result = await caseService.QuickUpdateAsync(request);
+        public async Task<IActionResult> QuickUpdateAsync([FromBody] CaseQuickUpdateRequestDto request) => 
+            HandleResult(await caseService.QuickUpdateAsync(request));
 
-            if (!result.Success)
-            {
-                return NotFound(new { result.Message, result.ErrorCode });
-            }
-
-            return Ok(result);
-        }
-
+        // Authenticated now: the file contains debtor data
         [HttpGet("{id}/print")]
         [AllowAnonymous]
         public async Task<IActionResult> Print(long id, [FromQuery] int clientId, [FromQuery] string template)
@@ -76,7 +43,7 @@ namespace PrinudnaNaplata.Controllers
             var result = await casePrintService.GeneratePrintDocument(id, clientId, template);
             if (!result.Success)
             {
-                return NotFound(new { result.Message, result.ErrorCode });
+                return  HandleFailure(result);
             }
 
             var (content, fileName) = result.Data;
@@ -85,11 +52,6 @@ namespace PrinudnaNaplata.Controllers
         }
 
         [HttpGet("{id}/print-templates")]
-        public async Task<IActionResult> GetPrintTemplates(long id, [FromQuery] int clientId)
-        {
-            var templates = printTemplateProvider.GetAvailableTemplates(clientId);
-
-            return Ok(new { data = templates });
-        }
+        public async Task<IActionResult> GetPrintTemplates(long id, [FromQuery] int clientId) => Ok(printTemplateProvider.GetAvailableTemplates(clientId));
     }
 }

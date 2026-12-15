@@ -31,7 +31,7 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
             {
                 logger.LogWarning("Print failed: case {CaseId} not found", partijaId);
                 return Result<(byte[] Content, string FileName)>.Fail(
-                    "Case not found", "CASE_NOT_FOUND");
+                    "Case not found", "CASE_NOT_FOUND", ErrorType.NotFound);
             }
 
             var templateResult = printTemplateProvider.GetTemplatePath(clientId, templateName);
@@ -40,7 +40,7 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
                 logger.LogWarning("Print failed for case {CaseId}: template {TemplateName} not found for client {ClientId}",
                     partijaId, templateName, clientId);
                 return Result<(byte[] Content, string FileName)>.Fail(
-                    templateResult.Message ?? "Template not found", "TEMPLATE_NOT_FOUND");
+                    templateResult.Message ?? "Template not found", "TEMPLATE_NOT_FOUND", ErrorType.NotFound);
             }
 
             var tagValues = CasePrintTagMapper.ToTagDictionary(caseData);

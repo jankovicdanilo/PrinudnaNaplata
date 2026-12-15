@@ -1,55 +1,52 @@
 ﻿namespace PrinudnaNaplata.Results
 {
-    public class Result<T>
+    public enum ErrorType
     {
-        public T? Data { get; set; }
-
-        public bool Success { get; set; }
-
-        public string? Message { get; set; }
-
-        public string? ErrorCode { get; set; }
-
-        public List<string> Errors { get; set; } = new List<string>();
-
-        public static Result<T> Ok() =>
-        new Result<T> { Success = true };
-
-        public static Result<T> Ok(T data) =>
-            new Result<T> { Data = data, Success = true };
-
-        public static Result<T> Ok(T data, string message)
-        {
-            return new Result<T> { Data = data, Success = true, Message = message };
-        }
-
-        public static Result<T> Fail(string message, string errorCode) =>
-            new Result<T> { Success = false, Message = message, ErrorCode = errorCode };
-
-        public static Result<T> Fail(IEnumerable<string> errors)
-        {
-            return new Result<T>
-            {
-                Success = false,
-                Errors = errors.ToList()
-            };
-        }
+        Validation,
+        NotFound,
+        Conflict,
+        Unauthorized,
+        Forbidden,
+        UpstreamFailure,
+        Internal
     }
 
     public class Result
     {
-        public bool Success { get; set; }
-        public string? Message { get; set; }
-        public string? ErrorCode { get; set; }
-        public List<string> Errors { get; set; } = new List<string>();
+        public bool Success { get; protected init; }
+        public string? Message { get; protected init; }
+        public string? ErrorCode { get; protected init; }
+        public ErrorType? ErrorType { get; protected init; }
+        public List<string> Errors { get; protected init; } = new();
 
-        public static Result Ok() =>
-            new Result { Success = true };
+        protected Result() { }
 
-        public static Result Fail(string errorCode, string message) =>
-            new Result { Success = false, Message = message, ErrorCode = errorCode };
+        public static Result Ok() => new() { Success = true };
 
-        public static Result Fail(IEnumerable<string> errors) =>
-            new Result { Success = false, Errors = errors.ToList() };
+        // The error type is required on purpose: the compiler lists every call to update
+        public static Result Fail(string message, string errorCode, ErrorType errorType, IEnumerable<string>? errors = null) =>
+            new()
+            {
+                Message = message,
+                ErrorCode = errorCode,
+                ErrorType = errorType,
+                Errors = errors?.ToList() ?? new()
+            };
+    }
+
+    public class Result<T> : Result
+    {
+        public T? Data { get; private init; }
+
+        public static Result<T> Ok(T data) => new() { Success = true, Data = data };
+
+        public static new Result<T> Fail(string message, string errorCode, ErrorType errorType, IEnumerable<string>? errors = null) =>
+            new()
+            {
+                Message = message,
+                ErrorCode = errorCode,
+                ErrorType = errorType,
+                Errors = errors?.ToList() ?? new()
+            };
     }
 }

@@ -36,7 +36,7 @@ namespace PrinudnaNaplata.Services.Printing.Implementations
             if (!File.Exists(fullPath))
             {
                 logger.LogWarning("Template {TemplateName} not found for client {ClientId}", safeName, clientId);
-                return Result<string>.Fail($"Template not found: {safeName}", "FILE_NOT_FOUND");
+                return Result<string>.Fail($"Template not found: {safeName}", "FILE_NOT_FOUND", ErrorType.NotFound);
             }
 
             return Result<string>.Ok(fullPath);
