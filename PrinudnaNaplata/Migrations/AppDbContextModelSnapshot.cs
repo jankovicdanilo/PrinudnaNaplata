@@ -296,6 +296,11 @@ namespace PrinudnaNaplata.Migrations
 
                     b.HasKey("DuznikID");
 
+                    b.HasIndex("JMBG")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Duznici_JMBG")
+                        .HasFilter("[JMBG] IS NOT NULL AND [JMBG] <> ''");
+
                     b.HasIndex("PreduzeceID");
 
                     b.HasIndex("ZavedenKodPov")

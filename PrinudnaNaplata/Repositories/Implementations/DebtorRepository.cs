@@ -168,5 +168,10 @@ namespace PrinudnaNaplata.Repositories.Implementations
 
             return existing;
         }
+
+        public Task<bool> JmbgExistsAsync(string jmbg, int? exludeId)
+        {
+            return dbContext.Duznici.AnyAsync(d => d.JMBG  == jmbg && (exludeId == null || d.DuznikID != exludeId));
+        }
     }
 }
