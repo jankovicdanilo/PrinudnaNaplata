@@ -52,7 +52,7 @@ namespace PrinudnaNaplata.Controllers
 
             var result = await debtorService.CreateAsync(request);
 
-            return HandleCreated(await debtorService.CreateAsync(request), d => $"/api/debtor/{d.DuznikID}");
+            return HandleCreated(result, d => $"/api/debtor/{d.DuznikID}");
         }
 
         [HttpPut("{id:int}")]

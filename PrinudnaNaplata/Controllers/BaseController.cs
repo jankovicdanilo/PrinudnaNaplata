@@ -58,7 +58,7 @@ namespace PrinudnaNaplata.Controllers
 
             return BadRequest(new
             {
-                message = "One or more validation errors occurred",
+                message = "Provjerite unešena polja.",
                 errorCode = "VALIDATION_FAILED",
                 errors = validation.Errors
                     .GroupBy(e => JsonNamingPolicy.CamelCase.ConvertName(e.PropertyName))
