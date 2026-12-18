@@ -115,7 +115,7 @@ namespace PrinudnaNaplata.Services.Implementations
             ex.InnerException is SqlException { Number: 2601 or 2627 };
 
         private static Result<DebtorResponseDto> DuplicateCode() =>
-            Result<DebtorResponseDto>.Fail("A debtor with this code already exists", "DUPLICATE_CODE", ErrorType.Conflict);
+            Result<DebtorResponseDto>.Fail("Zaveden kod pov. već postoji.", "DUPLICATE_CODE", ErrorType.Conflict);
 
         private static DebtorUpsertRequestDto Normalize(DebtorUpsertRequestDto r) => r with
         {

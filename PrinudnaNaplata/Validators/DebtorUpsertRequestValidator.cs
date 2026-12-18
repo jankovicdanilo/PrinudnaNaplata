@@ -7,15 +7,19 @@ namespace PrinudnaNaplata.Validators
     {
         public DebtorUpsertRequestValidator()
         {
-            RuleFor(x => x.ZavedenKodPov).NotEmpty().MaximumLength(100);
-            RuleFor(x => x.Ime).NotEmpty().MaximumLength(200);
+            RuleFor(x => x.ZavedenKodPov)
+                .NotEmpty().WithMessage("Zaveden kod pov. je obavezno polje.")
+                .MaximumLength(100).WithMessage("Zaveden kod pov. može imati najviše 100 karaktera.");
+            RuleFor(x => x.Ime)
+                .NotEmpty().WithMessage("Ime je obavezno polje.")
+                .MaximumLength(200).WithMessage("Ime može imati najviše 200 karaktera.");
 
             RuleFor(x => x.JMBG)
-                .Matches(@"^\d{13}$").WithMessage("JMBG must have exactly 13 digits.")
+                .Matches(@"^\d{13}$").WithMessage("JMBG mora imati tačno 13 cifara.")
                 .When(x => !string.IsNullOrWhiteSpace(x.JMBG));
 
             RuleFor(x => x.PreduzeceId)
-                .GreaterThanOrEqualTo(0)
+                .GreaterThanOrEqualTo(0).WithMessage("Nevažeći identifikator preduzeća.")
                 .When(x => x.PreduzeceId.HasValue);
         }
     }
