@@ -60,6 +60,11 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
             e.Property(x => x.BrojeviRacuna).HasMaxLength(511);
             e.Property(x => x.Prebivaliste).HasMaxLength(1023);
 
+            e.HasIndex(d => d.JMBG)
+             .IsUnique()
+             .HasFilter("[JMBG] IS NOT NULL AND [JMBG] <> ''")
+             .HasDatabaseName("IX_Duznici_JMBG");
+
             // Duznik -> Preduzece (optional)
             e.HasOne<Preduzece>()
              .WithMany()

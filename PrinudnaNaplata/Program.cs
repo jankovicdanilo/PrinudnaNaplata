@@ -10,6 +10,7 @@ using PrinudnaNaplata.Data;
 using PrinudnaNaplata.Mappings;
 using PrinudnaNaplata.Repositories.Implementations;
 using PrinudnaNaplata.Repositories.Interfaces;
+using PrinudnaNaplata.Services.Debtors;
 using PrinudnaNaplata.Services.Implementations;
 using PrinudnaNaplata.Services.Interfaces;
 using PrinudnaNaplata.Services.Printing.Implementations;
@@ -43,6 +44,7 @@ services.AddScoped<ICourtService, CourtService>();
 services.AddScoped<IClientRepository, ClientRepository>();
 services.AddScoped<IClientService, ClientService>();
 services.AddScoped<IEmailService, EmailService>();
+services.AddScoped<DebtorUniquenessChecker>();
 
 services.AddScoped<IPrintTemplateProvider, PrintTemplateProvider>();
 services.AddScoped<IDocumentGenerator, OpenXmlDocumentGenerator>();

@@ -1,7 +1,7 @@
 ﻿using PrinudnaNaplata.Models.Dtos.Debtor;
 using PrinudnaNaplata.Results;
 
-namespace PrinudnaNaplata.Services.Interfaces
+namespace PrinudnaNaplata.Services.Debtors
 {
     public interface IDebtorService
     {
